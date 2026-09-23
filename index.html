@@ -1,0 +1,1991 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USEAS Multi-Language Compiler</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <style>
+    :root {
+      --bg-main: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      
+      --primary-purple: #7047eb;
+      --purple-gradient: linear-gradient(135deg, #6366f1 0%, #7047eb 50%, #8b5cf6 100%);
+      --soft-purple-bg: #f2f0fe;
+      
+      --toolbar-dark: #0f172a;
+      --toolbar-border: #1e293b;
+
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-mesh {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .mesh-blob-1 {
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 750px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(112, 71, 235, 0.12) 0%, rgba(99, 102, 241, 0.05) 50%, rgba(248, 250, 252, 0) 70%);
+      filter: blur(40px);
+      animation: floatMesh 10s ease-in-out infinite alternate;
+    }
+
+    .mesh-blob-2 {
+      position: absolute;
+      bottom: 10%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, rgba(248, 250, 252, 0) 70%);
+      filter: blur(50px);
+      animation: floatMesh2 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatMesh {
+      0% { transform: translateX(-50%) translateY(0) scale(1); }
+      100% { transform: translateX(-48%) translateY(30px) scale(1.05); }
+    }
+    @keyframes floatMesh2 {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-40px) scale(1.1); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1.1rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      box-shadow: 0 4px 25px rgba(15, 23, 42, 0.03);
+    }
+
+    .header-logo-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .header-logo-center:hover {
+      transform: scale(1.03);
+    }
+
+    .header-logo-center .brand-name {
+      font-weight: 900;
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+      background: var(--purple-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      filter: drop-shadow(0 2px 8px rgba(112, 71, 235, 0.15));
+    }
+
+    .header-logo-center .brand-subtitle {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #94a3b8;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .hero-title-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.2rem;
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 18px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(112, 71, 235, 0.2);
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary-purple);
+      letter-spacing: 0.6px;
+      box-shadow: 0 6px 20px rgba(112, 71, 235, 0.08);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseGreen 2s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      }
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+      }
+    }
+
+    .hero-title h1 {
+      font-size: clamp(2.3rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 1.15;
+      color: var(--text-dark);
+    }
+
+    .highlight-lang {
+      background: var(--purple-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+      display: inline-block;
+      position: relative;
+    }
+
+    .hero-title p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      font-weight: 500;
+      max-width: 640px;
+      line-height: 1.65;
+    }
+
+    .lang-change-anim {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .compiler-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      border-radius: 24px;
+      padding: 10px;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.08), 
+                  0 0 0 1px rgba(112, 71, 235, 0.05);
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+      transition: all 0.4s ease;
+    }
+
+    .compiler-card:hover {
+      box-shadow: 0 30px 60px -15px rgba(112, 71, 235, 0.15),
+                  0 0 0 1px rgba(112, 71, 235, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .compiler-toolbar {
+      padding: 1rem 1.6rem;
+      background: var(--toolbar-dark);
+      border-bottom: 1px solid var(--toolbar-border);
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    .compiler-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: -0.2px;
+    }
+
+    .title-icon-wrapper {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(112, 71, 235, 0.25);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(112, 71, 235, 0.2);
+    }
+
+    .compiler-title i {
+      color: #c084fc;
+      font-size: 1rem;
+    }
+
+    .action-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f1f5f9;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .action-btn:hover {
+      background: var(--purple-gradient);
+      color: #ffffff;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(112, 71, 235, 0.4);
+    }
+
+    .action-btn:active {
+      transform: translateY(0);
+    }
+
+    .iframe-wrapper {
+      position: relative;
+      width: 100%;
+      height: 640px;
+      background: #0d1117;
+      border-radius: 0 0 16px 16px;
+      overflow: hidden;
+    }
+
+    .iframe-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .languages-section {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: -0.4px;
+      margin-bottom: 1.6rem;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 5px;
+      height: 24px;
+      background: var(--purple-gradient);
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .languages-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.2rem;
+    }
+
+    .lang-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--soft-purple-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--primary-purple);
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .lang-card span {
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    .lang-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(112, 71, 235, 0.15);
+      border-color: var(--primary-purple);
+      background: #ffffff;
+    }
+
+    .lang-card:hover .icon-box {
+      background: var(--purple-gradient);
+      color: #ffffff;
+      transform: scale(1.08) rotate(-4deg);
+      box-shadow: 0 6px 16px rgba(112, 71, 235, 0.3);
+    }
+
+    .lang-card.active-lang {
+      border: 2px solid var(--primary-purple);
+      background: #ffffff;
+      box-shadow: 0 8px 25px rgba(112, 71, 235, 0.18);
+    }
+
+    .lang-card.active-lang .icon-box {
+      background: var(--purple-gradient);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(112, 71, 235, 0.3);
+    }
+
+    .lang-card.active-lang span {
+      color: var(--primary-purple);
+      font-weight: 800;
+    }
+
+    .lang-card.active-lang::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 7px;
+      height: 7px;
+      background-color: var(--primary-purple);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--primary-purple);
+    }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2.2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-color);
+      margin-top: auto;
+    }
+
+    footer p span {
+      background: var(--purple-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .compiler-card:fullscreen {
+      border-radius: 0;
+      padding: 0;
+      max-width: 100%;
+      height: 100vh;
+      border: none;
+    }
+    .compiler-card:fullscreen .compiler-toolbar {
+      border-radius: 0;
+    }
+    .compiler-card:fullscreen .iframe-wrapper {
+      border-radius: 0;
+      height: calc(100vh - 58px);
+    }
+
+    @media (max-width: 1200px) {
+      .languages-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .languages-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      main { padding: 1.8rem 1rem 3rem 1rem; gap: 2rem; }
+      .iframe-wrapper { height: 490px; }
+      .languages-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+      .lang-card { padding: 0.9rem 1rem; border-radius: 16px; }
+      .icon-box { width: 38px; height: 38px; font-size: 1.15rem; border-radius: 10px; }
+      header { padding: 0.9rem 1rem; }
+      .header-logo-center .brand-name { font-size: 1.7rem; }
+      .header-logo-center .brand-subtitle { font-size: 0.58rem; }
+      .hero-title h1 { font-size: 1.9rem; }
+    }
+
+    /* --- Enhanced Actions and Loader --- */
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      text-decoration: none;
+    }
+
+    .compiler-loader {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(13, 17, 23, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 20;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .compiler-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-spinner {
+      width: 46px;
+      height: 46px;
+      border: 3.5px solid rgba(112, 71, 235, 0.2);
+      border-top-color: var(--primary-purple);
+      border-radius: 50%;
+      animation: loaderSpin 0.8s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+    }
+
+    @keyframes loaderSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loader-text {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .loader-text span {
+      background: var(--purple-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+
+    .onecompiler-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .onecompiler-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* --- Built-in HTML / CSS / JS Interactive Studio --- */
+    .html-studio-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #0d1117;
+      color: #f1f5f9;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .studio-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .studio-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .studio-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #8b949e;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .studio-tab:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #c9d1d9;
+    }
+
+    .studio-tab.active {
+      background: #21262d;
+      border-color: #30363d;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .studio-tab[data-file="html"].active {
+      color: #ff7b72;
+    }
+    .studio-tab[data-file="css"].active {
+      color: #79c0ff;
+    }
+    .studio-tab[data-file="js"].active {
+      color: #d29922;
+    }
+
+    .studio-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .studio-run-btn {
+      background: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #6366f1 100%);
+      color: #ffffff;
+      border: none;
+      padding: 8px 22px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(236, 72, 153, 0.4);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: inherit;
+      letter-spacing: 0.3px;
+    }
+
+    .studio-run-btn:hover {
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 6px 22px rgba(236, 72, 153, 0.6);
+    }
+
+    .studio-run-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .studio-icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .studio-icon-btn:hover {
+      background: #30363d;
+      color: #ffffff;
+    }
+
+    .studio-split-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+      min-height: 0;
+      height: calc(100% - 53px);
+      overflow: hidden;
+    }
+
+    .studio-editor-pane {
+      display: flex;
+      flex-direction: column;
+      background: #0d1117;
+      border-right: 1px solid #30363d;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .editor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      background: #090d13;
+      border-bottom: 1px solid #21262d;
+      font-size: 0.78rem;
+      color: #8b949e;
+      flex-shrink: 0;
+    }
+
+    .editor-filename {
+      font-weight: 700;
+      color: #c9d1d9;
+      letter-spacing: 0.3px;
+    }
+
+    .editor-shortcut-hint kbd {
+      background: #21262d;
+      border: 1px solid #30363d;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      color: #a5d6ff;
+    }
+
+    .editor-wrapper {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      background: #0d1117;
+    }
+
+    .line-numbers {
+      width: 48px;
+      padding: 14px 10px 14px 0;
+      background: #090d13;
+      color: #484f58;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 13.5px;
+      line-height: 21px;
+      text-align: right;
+      user-select: none;
+      overflow: hidden;
+      border-right: 1px solid #21262d;
+      flex-shrink: 0;
+      white-space: pre;
+    }
+
+    .code-textarea {
+      flex: 1;
+      height: 100%;
+      background: transparent;
+      color: #f0f6fc;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 13.5px;
+      line-height: 21px;
+      padding: 14px 16px;
+      border: none;
+      outline: none;
+      resize: none;
+      white-space: pre;
+      overflow: auto;
+      tab-size: 2;
+      -moz-tab-size: 2;
+      caret-color: #58a6ff;
+    }
+
+    .code-textarea::selection {
+      background: rgba(88, 166, 255, 0.25);
+    }
+
+    .editor-statusbar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 5px 14px;
+      background: #090d13;
+      border-top: 1px solid #21262d;
+      font-size: 0.72rem;
+      color: #6e7681;
+      flex-shrink: 0;
+    }
+
+    .editor-statusbar .status-mode {
+      margin-left: auto;
+      color: #7ee787;
+      font-weight: 700;
+    }
+
+    .studio-preview-pane {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      min-height: 0;
+      height: 100%;
+      position: relative;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      flex-shrink: 0;
+      color: #c9d1d9;
+    }
+
+    .preview-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    .preview-address-bar {
+      flex: 1;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: #8b949e;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-address-bar i {
+      color: #3fb950;
+      font-size: 0.7rem;
+    }
+
+    .preview-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preview-action-btn {
+      background: transparent;
+      border: none;
+      color: #8b949e;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .preview-action-btn:hover {
+      background: #21262d;
+      color: #ffffff;
+    }
+
+    .console-toggle-btn {
+      width: auto;
+      padding: 0 10px;
+      gap: 6px;
+      font-size: 0.75rem;
+      background: #21262d;
+      border: 1px solid #30363d;
+    }
+
+    .console-toggle-btn #consoleBadge {
+      background: #388bfd;
+      color: #ffffff;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .preview-iframe-box {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .preview-iframe-box iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #ffffff;
+    }
+
+    .studio-console-drawer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 180px;
+      background: #090d13;
+      border-top: 1px solid #30363d;
+      display: flex;
+      flex-direction: column;
+      z-index: 15;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .studio-console-drawer.collapsed {
+      transform: translateY(calc(100% - 32px));
+    }
+
+    .console-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: #161b22;
+      border-bottom: 1px solid #21262d;
+      font-size: 0.78rem;
+      color: #8b949e;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .console-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      color: #c9d1d9;
+    }
+
+    .console-actions button {
+      background: transparent;
+      border: none;
+      color: #8b949e;
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .console-actions button:hover {
+      color: #ffffff;
+      background: #21262d;
+    }
+
+    .console-logs {
+      flex: 1;
+      padding: 8px 12px;
+      overflow-y: auto;
+      font-family: 'Consolas', monospace;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .console-log-item {
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      word-break: break-all;
+      display: flex;
+      gap: 8px;
+    }
+
+    .log-time {
+      color: #484f58;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .console-log-item.log { color: #c9d1d9; }
+    .console-log-item.info { color: #58a6ff; }
+    .console-log-item.warn { color: #d29922; background: rgba(210, 153, 34, 0.08); }
+    .console-log-item.error { color: #f85149; background: rgba(248, 81, 73, 0.12); }
+
+    .console-empty {
+      color: #484f58;
+      font-style: italic;
+      padding: 8px 0;
+    }
+
+    .compiler-card:-webkit-full-screen {
+      border-radius: 0;
+      padding: 0;
+      max-width: 100%;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .compiler-card:-webkit-full-screen .compiler-toolbar {
+      border-radius: 0;
+    }
+    .compiler-card:-webkit-full-screen .iframe-wrapper {
+      border-radius: 0;
+      flex: 1;
+      height: calc(100vh - 65px);
+    }
+
+    @media (max-width: 850px) {
+      .studio-split-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+      .studio-editor-pane {
+        border-right: none;
+        border-bottom: 1px solid #30363d;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .compiler-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .toolbar-actions {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .action-btn {
+        padding: 7px 12px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-mesh">
+    <div class="mesh-blob-1"></div>
+    <div class="mesh-blob-2"></div>
+  </div>
+
+  <header>
+    <div class="header-logo-center">
+      <span class="brand-name">USEAS</span>
+      <span class="brand-subtitle">MULTI COMPILERS</span>
+    </div>
+  </header>
+
+  <main>
+    
+    <div class="hero-title-container">
+      <div class="badge-pill">
+        <span class="pulse-dot"></span>
+        <span>ONLINE IDE & EXECUTOR</span>
+      </div>
+
+      <div class="hero-title">
+        <h1>
+          USEAS <span class="highlight-lang" id="heroLangText">Python</span> Compiler
+        </h1>
+        <p id="heroLangDesc">Execute, test, and debug your code seamlessly with an instant cloud compiler environment.</p>
+      </div>
+    </div>
+
+    <div class="compiler-card" id="compilerCard">
+      <div class="compiler-toolbar">
+        <div class="compiler-title">
+          <div class="title-icon-wrapper" id="titleIconWrapper">
+            <i class="devicon-python-plain" id="headerLangIcon"></i>
+          </div>
+          <span>USEAS <span id="headerLangName">Python</span> Workspace</span>
+        </div>
+        
+        <div class="toolbar-actions">
+          <button class="action-btn" onclick="reloadCompiler()" title="Reload editor">
+            <i class="fa-solid fa-rotate-right" id="reloadIcon"></i>
+            <span>Reload</span>
+          </button>
+          <button class="action-btn" onclick="toggleFullscreen()" title="Toggle fullscreen mode">
+            <i class="fa-solid fa-expand" id="fullscreenIcon"></i>
+            <span id="fullscreenText">Full Screen</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="iframe-wrapper" id="iframeWrapper">
+        <!-- OneCompiler Backend Environment (Python, C, C++, Java, etc.) -->
+        <div class="onecompiler-container" id="onecompilerContainer">
+          <div class="compiler-loader" id="compilerLoader">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Loading <span id="loaderLang">Python</span> Compiler...</div>
+          </div>
+          <iframe
+            id="compilerIframe"
+            src="https://onecompiler.com/embed/python?theme=dark&hideTitle=true"
+            loading="lazy"
+            title="USEAS Compiler"
+            allow="clipboard-read; clipboard-write"
+          ></iframe>
+        </div>
+
+        <!-- Built-in HTML / CSS / JS Interactive Studio -->
+        <div class="html-studio-container" id="htmlStudioContainer" style="display: none;">
+          <div class="studio-topbar">
+            <div class="studio-tabs" id="studioTabs">
+              <button class="studio-tab active" data-file="html" onclick="switchStudioTab('html')">
+                <i class="devicon-html5-plain"></i>
+                <span>index.html</span>
+              </button>
+              <button class="studio-tab" data-file="css" onclick="switchStudioTab('css')">
+                <i class="devicon-css3-plain"></i>
+                <span>styles.css</span>
+              </button>
+              <button class="studio-tab" data-file="js" onclick="switchStudioTab('js')">
+                <i class="devicon-javascript-plain"></i>
+                <span>script.js</span>
+              </button>
+            </div>
+
+            <div class="studio-actions">
+              <button class="studio-run-btn" id="studioRunBtn" onclick="runHtmlStudio()" title="Execute code (Ctrl + Enter)">
+                <i class="fa-solid fa-play"></i>
+                <span>Run</span>
+              </button>
+              <button class="studio-icon-btn" onclick="resetStudioCode()" title="Reset to starter code">
+                <i class="fa-solid fa-arrow-rotate-left"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-split-body">
+            <!-- Left: Code Editor -->
+            <div class="studio-editor-pane">
+              <div class="editor-header">
+                <span class="editor-filename" id="currentFileName">index.html</span>
+                <span class="editor-shortcut-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to Run</span>
+              </div>
+              <div class="editor-wrapper">
+                <div class="line-numbers" id="lineNumbers">1</div>
+                <textarea
+                  class="code-textarea"
+                  id="codeEditor"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  placeholder="Write your code here..."
+                ></textarea>
+              </div>
+              <div class="editor-statusbar">
+                <span id="editorCursorPos">Ln 1, Col 1</span>
+                <span id="editorCharCount">0 chars</span>
+                <span class="status-mode" id="editorModeTag">HTML5</span>
+              </div>
+            </div>
+
+            <!-- Right: Live Preview & Console -->
+            <div class="studio-preview-pane">
+              <div class="preview-header">
+                <div class="preview-dots">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <div class="preview-address-bar">
+                  <i class="fa-solid fa-lock"></i>
+                  <span>https://preview.local/</span>
+                </div>
+                <div class="preview-actions">
+                  <button class="preview-action-btn" onclick="runHtmlStudio()" title="Reload preview">
+                    <i class="fa-solid fa-rotate-right"></i>
+                  </button>
+                  <button class="preview-action-btn" onclick="openPreviewInNewTab()" title="Open preview in new window">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </button>
+                  <button class="preview-action-btn console-toggle-btn" id="consoleToggleBtn" onclick="toggleStudioConsole()" title="Toggle console">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span id="consoleBadge">0</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="preview-iframe-box">
+                <iframe
+                  id="htmlPreviewIframe"
+                  title="Live HTML Preview"
+                  sandbox="allow-scripts allow-modals allow-forms allow-same-origin"
+                ></iframe>
+              </div>
+
+              <!-- Console Drawer -->
+              <div class="studio-console-drawer" id="studioConsoleDrawer">
+                <div class="console-header" onclick="toggleStudioConsole()">
+                  <div class="console-title">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>Console</span>
+                  </div>
+                  <div class="console-actions">
+                    <button onclick="event.stopPropagation(); clearStudioConsole()" title="Clear console">Clear</button>
+                    <button onclick="event.stopPropagation(); toggleStudioConsole()" title="Toggle console">&times;</button>
+                  </div>
+                </div>
+                <div class="console-logs" id="consoleLogs">
+                  <div class="console-empty">Console ready. Click Run to preview. Outputs from console.log() appear here.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="languages-section">
+      <div class="section-title">Supported Languages & Tools</div>
+      
+      <div class="languages-grid">
+
+        <div class="lang-card active-lang" onclick="selectLang('python')">
+          <div class="icon-box"><i class="devicon-python-plain"></i></div>
+          <span>Python</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('html')">
+          <div class="icon-box"><i class="devicon-html5-plain"></i></div>
+          <span>HTML</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('javascript')">
+          <div class="icon-box"><i class="devicon-javascript-plain"></i></div>
+          <span>JavaScript</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('java')">
+          <div class="icon-box"><i class="devicon-java-plain"></i></div>
+          <span>Java</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('mysql')">
+          <div class="icon-box"><i class="devicon-mysql-original"></i></div>
+          <span>MySQL</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('c')">
+          <div class="icon-box"><i class="devicon-c-plain"></i></div>
+          <span>C</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('cpp')">
+          <div class="icon-box"><i class="devicon-cplusplus-plain"></i></div>
+          <span>C++</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('php')">
+          <div class="icon-box"><i class="devicon-php-plain"></i></div>
+          <span>PHP</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('csharp')">
+          <div class="icon-box"><i class="devicon-csharp-plain"></i></div>
+          <span>C#</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('assembly')">
+          <div class="icon-box"><i class="fa-solid fa-microchip"></i></div>
+          <span>Assembly</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('lua')">
+          <div class="icon-box"><i class="devicon-lua-plain"></i></div>
+          <span>Lua</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('plsql')">
+          <div class="icon-box"><i class="devicon-oracle-original"></i></div>
+          <span>PL/SQL</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('nodejs')">
+          <div class="icon-box"><i class="devicon-nodejs-plain"></i></div>
+          <span>NodeJS</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('mongodb')">
+          <div class="icon-box"><i class="devicon-mongodb-plain"></i></div>
+          <span>MongoDB</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('groovy')">
+          <div class="icon-box"><i class="devicon-groovy-plain"></i></div>
+          <span>Groovy</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('react')">
+          <div class="icon-box"><i class="devicon-react-original"></i></div>
+          <span>React</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('postgresql')">
+          <div class="icon-box"><i class="devicon-postgresql-plain"></i></div>
+          <span>PostgreSQL</span>
+        </div>
+
+        <div class="lang-card" onclick="selectLang('ruby')">
+          <div class="icon-box"><i class="devicon-ruby-plain"></i></div>
+          <span>Ruby</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; USEAS MULTI COMPILER 2026</p>
+  </footer>
+
+  <script>
+    const languages = {
+      python: { name: 'Python', slug: 'python', icon: 'devicon-python-plain', desc: 'Execute, test, and debug Python code with instant cloud output.' },
+      html: { name: 'HTML / CSS / JS', slug: 'html', icon: 'devicon-html5-plain', desc: 'Build, render, and preview responsive web pages in real-time with instant execution.' },
+      javascript: { name: 'JavaScript', slug: 'javascript', icon: 'devicon-javascript-plain', desc: 'Run modern ECMAScript and Node.js logic instantly in the cloud.' },
+      java: { name: 'Java', slug: 'java', icon: 'devicon-java-plain', desc: 'Compile and execute standard Java programs and algorithms.' },
+      mysql: { name: 'MySQL', slug: 'mysql', icon: 'devicon-mysql-original', desc: 'Create tables, test schemas, and query relational SQL databases.' },
+      c: { name: 'C', slug: 'c', icon: 'devicon-c-plain', desc: 'Write, compile, and execute low-level high-performance C code.' },
+      cpp: { name: 'C++', slug: 'cpp', icon: 'devicon-cplusplus-plain', desc: 'Build modern C++ code with STL libraries and fast execution.' },
+      php: { name: 'PHP', slug: 'php', icon: 'devicon-php-plain', desc: 'Execute backend PHP scripts and dynamic web algorithms.' },
+      csharp: { name: 'C#', slug: 'csharp', icon: 'devicon-csharp-plain', desc: 'Build and run modern C# .NET algorithms and data structures.' },
+      assembly: { name: 'Assembly', slug: 'assembly', icon: 'fa-solid fa-microchip', desc: 'Assemble, test, and step through low-level machine code.' },
+      lua: { name: 'Lua', slug: 'lua', icon: 'devicon-lua-plain', desc: 'Lightweight, high-level multi-paradigm embedded scripting.' },
+      plsql: { name: 'PL/SQL', slug: 'plsql', icon: 'devicon-oracle-original', desc: 'Oracle procedural SQL blocks, functions, and stored procedures.' },
+      nodejs: { name: 'NodeJS', slug: 'nodejs', icon: 'devicon-nodejs-plain', desc: 'Event-driven asynchronous JavaScript runtime environment.' },
+      mongodb: { name: 'MongoDB', slug: 'mongodb', icon: 'devicon-mongodb-plain', desc: 'NoSQL document database collection queries and pipeline operators.' },
+      groovy: { name: 'Groovy', slug: 'groovy', icon: 'devicon-groovy-plain', desc: 'Powerful dynamic language designed for the Java Virtual Machine.' },
+      react: { name: 'React', slug: 'react', icon: 'devicon-react-original', desc: 'Develop, preview, and test interactive React components with JSX.' },
+      postgresql: { name: 'PostgreSQL', slug: 'postgresql', icon: 'devicon-postgresql-plain', desc: 'Powerful enterprise-grade open-source relational SQL database.' },
+      ruby: { name: 'Ruby', slug: 'ruby', icon: 'devicon-ruby-plain', desc: 'Dynamic, object-oriented language focused on simplicity and productivity.' }
+    };
+
+    // Default starter templates for Built-in HTML / CSS / JS Studio
+    const defaultTemplates = {
+      html: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>USEAS Interactive App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-card">
+    <div class="badge">LIVE HTML RUNNER</div>
+    <h1>Hello, World! 👋</h1>
+    <p>Edit your <strong>HTML</strong>, <strong>CSS</strong>, and <strong>JavaScript</strong> in the left tabs and click <strong>Run</strong> to test your code instantly.</p>
+    
+    <div class="interactive-panel">
+      <button id="counterBtn" class="primary-btn">
+        <span class="btn-icon">⚡</span>
+        <span>Click Me!</span>
+      </button>
+      <div class="counter-display" id="counterDisplay">0 clicks</div>
+    </div>
+    
+    <div class="time-display" id="timeDisplay">Ready</div>
+  </div>
+
+  <script src="script.js"><\/script>
+</body>
+</html>`,
+      css: `* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 100%);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.app-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 36px 40px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 14px;
+  background: rgba(112, 71, 235, 0.2);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  color: #c084fc;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+p strong {
+  color: #f1f5f9;
+}
+
+.interactive-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 14px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #7047eb 0%, #8b5cf6 100%);
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(112, 71, 235, 0.4);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(112, 71, 235, 0.6);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+.counter-display {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #38bdf8;
+  min-width: 90px;
+  text-align: left;
+}
+
+.time-display {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 600;
+}`,
+      js: `// Interactive Counter Logic
+let clickCount = 0;
+const btn = document.getElementById('counterBtn');
+const display = document.getElementById('counterDisplay');
+const timeEl = document.getElementById('timeDisplay');
+
+if (btn && display) {
+  btn.addEventListener('click', () => {
+    clickCount++;
+    display.textContent = \`\${clickCount} \${clickCount === 1 ? 'click' : 'clicks'}\`;
+    console.log(\`[Event] Button clicked! Total clicks: \${clickCount}\`);
+  });
+}
+
+// Live Clock
+function updateClock() {
+  if (timeEl) {
+    const now = new Date();
+    timeEl.textContent = \`Session time: \${now.toLocaleTimeString()}\`;
+  }
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+console.log("HTML/CSS/JS Sandbox initialized successfully! 🚀");
+console.log("Edit index.html, styles.css, or script.js on the left and click 'Run'.");`
+    };
+
+    let studioFiles = {
+      html: defaultTemplates.html,
+      css: defaultTemplates.css,
+      js: defaultTemplates.js
+    };
+
+    let activeStudioTab = 'html';
+    let consoleLogCount = 0;
+    let currentLang = 'python';
+
+    /* --- HTML Studio Methods --- */
+    function saveCurrentTabContent() {
+      const editor = document.getElementById('codeEditor');
+      if (editor && activeStudioTab) {
+        studioFiles[activeStudioTab] = editor.value;
+      }
+    }
+
+    function switchStudioTab(tab) {
+      saveCurrentTabContent();
+      activeStudioTab = tab;
+
+      // Update tab buttons
+      document.querySelectorAll('.studio-tab').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-file') === tab);
+      });
+
+      const fileNames = { html: 'index.html', css: 'styles.css', js: 'script.js' };
+      const modes = { html: 'HTML5', css: 'CSS3', js: 'JavaScript (ES6)' };
+      
+      const fileNameEl = document.getElementById('currentFileName');
+      const modeTagEl = document.getElementById('editorModeTag');
+      if (fileNameEl) fileNameEl.textContent = fileNames[tab];
+      if (modeTagEl) modeTagEl.textContent = modes[tab];
+
+      const editor = document.getElementById('codeEditor');
+      if (editor) {
+        editor.value = studioFiles[tab] || '';
+        updateLineNumbers();
+        updateStatusBar();
+      }
+    }
+
+    function updateLineNumbers() {
+      const editor = document.getElementById('codeEditor');
+      const lineEl = document.getElementById('lineNumbers');
+      if (!editor || !lineEl) return;
+      const count = editor.value.split('\n').length;
+      let numbers = '';
+      for (let i = 1; i <= count; i++) {
+        numbers += i + '\n';
+      }
+      lineEl.textContent = numbers;
+    }
+
+    function updateStatusBar() {
+      const editor = document.getElementById('codeEditor');
+      const posEl = document.getElementById('editorCursorPos');
+      const charEl = document.getElementById('editorCharCount');
+      if (!editor) return;
+      const val = editor.value;
+      const selStart = editor.selectionStart;
+      const lines = val.substring(0, selStart).split('\n');
+      const curLine = lines.length;
+      const curCol = lines[lines.length - 1].length + 1;
+      if (posEl) posEl.textContent = `Ln ${curLine}, Col ${curCol}`;
+      if (charEl) charEl.textContent = `${val.length} chars`;
+    }
+
+    function compileHtmlProject(html, css, js) {
+      const consoleScript = `<script>
+(function() {
+  function send(type, args) {
+    try {
+      const serialized = Array.from(args).map(arg => {
+        if (arg === null) return 'null';
+        if (arg === undefined) return 'undefined';
+        if (typeof arg === 'object') {
+          try { return JSON.stringify(arg, null, 2); } catch(e) { return String(arg); }
+        }
+        return String(arg);
+      }).join(' ');
+      window.parent.postMessage({ source: 'useas-preview', type: type, message: serialized }, '*');
+    } catch (e) {}
+  }
+  const _log = console.log, _warn = console.warn, _err = console.error, _info = console.info;
+  console.log = function(...args) { _log.apply(console, args); send('log', args); };
+  console.warn = function(...args) { _warn.apply(console, args); send('warn', args); };
+  console.error = function(...args) { _err.apply(console, args); send('error', args); };
+  console.info = function(...args) { _info.apply(console, args); send('info', args); };
+  window.onerror = function(msg, src, line, col, err) {
+    send('error', [msg + (line ? ' (line ' + line + ')' : '')]);
+  };
+})();
+<\/script>`;
+
+      const injectedCss = `<style>\n${css}\n</style>`;
+      const injectedJs = `<script>\ntry {\n${js}\n} catch(err) {\n  console.error(err.message || err);\n}\n<\/script>`;
+
+      let cleanHtml = html
+        .replace(/<link\s+[^>]*href=["'](?:styles?\.css)["'][^>]*>/gi, '')
+        .replace(/<script\s+[^>]*src=["'](?:scripts?\.js)["'][^>]*><\/script>/gi, '');
+
+      if (cleanHtml.includes('</head>')) {
+        cleanHtml = cleanHtml.replace('</head>', `${consoleScript}\n${injectedCss}\n</head>`);
+      } else {
+        cleanHtml = `${consoleScript}\n${injectedCss}\n${cleanHtml}`;
+      }
+
+      if (cleanHtml.includes('</body>')) {
+        cleanHtml = cleanHtml.replace('</body>', `${injectedJs}\n</body>`);
+      } else {
+        cleanHtml = `${cleanHtml}\n${injectedJs}`;
+      }
+
+      return cleanHtml;
+    }
+
+    function runHtmlStudio() {
+      saveCurrentTabContent();
+      const compiled = compileHtmlProject(studioFiles.html, studioFiles.css, studioFiles.js);
+      const iframe = document.getElementById('htmlPreviewIframe');
+      if (iframe) {
+        iframe.srcdoc = compiled;
+      }
+      const runBtn = document.getElementById('studioRunBtn');
+      if (runBtn) {
+        runBtn.style.transform = 'scale(0.95)';
+        setTimeout(() => { runBtn.style.transform = ''; }, 160);
+      }
+    }
+
+    function resetStudioCode() {
+      if (confirm('Reset editor to default starter code?')) {
+        studioFiles.html = defaultTemplates.html;
+        studioFiles.css = defaultTemplates.css;
+        studioFiles.js = defaultTemplates.js;
+        switchStudioTab(activeStudioTab);
+        clearStudioConsole();
+        runHtmlStudio();
+      }
+    }
+
+    function openPreviewInNewTab() {
+      saveCurrentTabContent();
+      const compiled = compileHtmlProject(studioFiles.html, studioFiles.css, studioFiles.js);
+      const blob = new Blob([compiled], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+    }
+
+    function toggleStudioConsole() {
+      const drawer = document.getElementById('studioConsoleDrawer');
+      if (drawer) {
+        drawer.classList.toggle('collapsed');
+      }
+    }
+
+    function clearStudioConsole() {
+      const logs = document.getElementById('consoleLogs');
+      const badge = document.getElementById('consoleBadge');
+      if (logs) {
+        logs.innerHTML = '<div class="console-empty">Console cleared.</div>';
+      }
+      consoleLogCount = 0;
+      if (badge) badge.textContent = '0';
+    }
+
+    // Listen for console messages from sandboxed preview
+    window.addEventListener('message', (event) => {
+      if (!event.data || event.data.source !== 'useas-preview') return;
+      const { type, message } = event.data;
+      const logs = document.getElementById('consoleLogs');
+      const badge = document.getElementById('consoleBadge');
+      if (!logs) return;
+
+      const emptyMsg = logs.querySelector('.console-empty');
+      if (emptyMsg) emptyMsg.remove();
+
+      const time = new Date().toLocaleTimeString();
+      const item = document.createElement('div');
+      item.className = `console-log-item ${type || 'log'}`;
+      item.innerHTML = `<span class="log-time">[${time}]</span> <span class="log-msg"></span>`;
+      item.querySelector('.log-msg').textContent = message;
+      logs.appendChild(item);
+      logs.scrollTop = logs.scrollHeight;
+
+      consoleLogCount++;
+      if (badge) badge.textContent = consoleLogCount;
+
+      // Auto expand drawer on errors
+      if (type === 'error') {
+        const drawer = document.getElementById('studioConsoleDrawer');
+        if (drawer && drawer.classList.contains('collapsed')) {
+          drawer.classList.remove('collapsed');
+        }
+      }
+    });
+
+    /* --- Language Selection --- */
+    function selectLang(langKey, shouldScroll = false) {
+      const lang = languages[langKey];
+      if (!lang) return;
+      currentLang = langKey;
+
+      // Update active state on cards
+      document.querySelectorAll('.lang-card').forEach(card => {
+        card.classList.remove('active-lang');
+        const cardLang = card.getAttribute('data-lang');
+        if (cardLang === langKey) {
+          card.classList.add('active-lang');
+        }
+      });
+
+      // Update hero title and description
+      const heroText = document.getElementById('heroLangText');
+      if (heroText) {
+        heroText.textContent = lang.name;
+        heroText.classList.remove('lang-change-anim');
+        void heroText.offsetWidth;
+        heroText.classList.add('lang-change-anim');
+      }
+
+      const heroDesc = document.getElementById('heroLangDesc');
+      if (heroDesc) {
+        heroDesc.textContent = lang.desc;
+      }
+
+      // Update toolbar header name and icon
+      const headerName = document.getElementById('headerLangName');
+      if (headerName) headerName.textContent = lang.name;
+
+      const headerIcon = document.getElementById('headerLangIcon');
+      if (headerIcon) headerIcon.className = lang.icon;
+
+      const onecompilerBox = document.getElementById('onecompilerContainer');
+      const htmlStudioBox = document.getElementById('htmlStudioContainer');
+
+      if (langKey === 'html') {
+        // Switch to Built-in HTML / CSS / JS Studio
+        if (onecompilerBox) onecompilerBox.style.display = 'none';
+        if (htmlStudioBox) htmlStudioBox.style.display = 'flex';
+
+        // Load editor tab and execute initial preview
+        switchStudioTab(activeStudioTab || 'html');
+        runHtmlStudio();
+      } else {
+        // Switch to OneCompiler backend executor
+        if (htmlStudioBox) htmlStudioBox.style.display = 'none';
+        if (onecompilerBox) onecompilerBox.style.display = 'block';
+
+        const loader = document.getElementById('compilerLoader');
+        const loaderLang = document.getElementById('loaderLang');
+        if (loaderLang) loaderLang.textContent = lang.name;
+        if (loader) loader.classList.remove('hidden');
+
+        const iframe = document.getElementById('compilerIframe');
+        if (iframe) {
+          iframe.src = `https://onecompiler.com/embed/${lang.slug}?theme=dark&hideTitle=true`;
+        }
+      }
+
+      // Update URL hash for sharing / bookmarks
+      try {
+        if (window.location.hash !== `#${langKey}`) {
+          history.replaceState(null, '', `#${langKey}`);
+        }
+      } catch (err) {
+        try { window.location.hash = langKey; } catch (e) {}
+      }
+
+      // Smoothly scroll to compiler card if user clicked from the grid
+      if (shouldScroll) {
+        const card = document.getElementById('compilerCard');
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function reloadCompiler() {
+      const reloadIcon = document.getElementById('reloadIcon');
+      if (reloadIcon) {
+        reloadIcon.classList.add('fa-spin');
+        setTimeout(() => reloadIcon.classList.remove('fa-spin'), 1000);
+      }
+
+      if (currentLang === 'html') {
+        // Re-run HTML studio and clear console
+        clearStudioConsole();
+        runHtmlStudio();
+      } else {
+        const iframe = document.getElementById('compilerIframe');
+        const loader = document.getElementById('compilerLoader');
+        if (loader) loader.classList.remove('hidden');
+        if (iframe) {
+          const currentSrc = iframe.src;
+          iframe.src = '';
+          setTimeout(() => { iframe.src = currentSrc; }, 80);
+        }
+      }
+    }
+
+    function toggleFullscreen() {
+      const card = document.getElementById('compilerCard');
+      if (!card) return;
+
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+
+      if (!isFs) {
+        if (card.requestFullscreen) {
+          card.requestFullscreen();
+        } else if (card.webkitRequestFullscreen) {
+          card.webkitRequestFullscreen();
+        } else if (card.mozRequestFullScreen) {
+          card.mozRequestFullScreen();
+        } else if (card.msRequestFullscreen) {
+          card.msRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        } else if (document.mozCancelFullScreen) {
+          document.mozCancelFullScreen();
+        } else if (document.msExitFullscreen) {
+          document.msExitFullscreen();
+        }
+      }
+    }
+
+    function updateFullscreenUI() {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+      const fsText = document.getElementById('fullscreenText');
+      const fsIcon = document.getElementById('fullscreenIcon');
+      
+      if (fsText) {
+        fsText.textContent = isFs ? 'Exit Full Screen' : 'Full Screen';
+      }
+      if (fsIcon) {
+        if (isFs) {
+          fsIcon.classList.remove('fa-expand');
+          fsIcon.classList.add('fa-compress');
+        } else {
+          fsIcon.classList.remove('fa-compress');
+          fsIcon.classList.add('fa-expand');
+        }
+      }
+    }
+
+    document.addEventListener('fullscreenchange', updateFullscreenUI);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+    document.addEventListener('mozfullscreenchange', updateFullscreenUI);
+    document.addEventListener('MSFullscreenChange', updateFullscreenUI);
+
+    // Page initialization
+    window.addEventListener('DOMContentLoaded', () => {
+      const iframe = document.getElementById('compilerIframe');
+      const loader = document.getElementById('compilerLoader');
+
+      if (iframe && loader) {
+        iframe.addEventListener('load', () => {
+          loader.classList.add('hidden');
+        });
+      }
+
+      // Code editor typing & scrolling event listeners
+      const editor = document.getElementById('codeEditor');
+      const lineNumbersEl = document.getElementById('lineNumbers');
+
+      if (editor) {
+        editor.addEventListener('input', () => {
+          updateLineNumbers();
+          updateStatusBar();
+        });
+
+        editor.addEventListener('scroll', () => {
+          if (lineNumbersEl) {
+            lineNumbersEl.scrollTop = editor.scrollTop;
+          }
+        });
+
+        editor.addEventListener('keyup', updateStatusBar);
+        editor.addEventListener('click', updateStatusBar);
+
+        editor.addEventListener('keydown', (e) => {
+          // Ctrl + Enter or Cmd + Enter to Run
+          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            e.preventDefault();
+            runHtmlStudio();
+            return;
+          }
+
+          // Tab key indentation
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+            editor.value = editor.value.substring(0, start) + '  ' + editor.value.substring(end);
+            editor.selectionStart = editor.selectionEnd = start + 2;
+            updateLineNumbers();
+            updateStatusBar();
+          }
+        });
+      }
+
+      // Collapse console drawer initially
+      const drawer = document.getElementById('studioConsoleDrawer');
+      if (drawer) {
+        drawer.classList.add('collapsed');
+      }
+
+      // Attach data-lang attributes and click handlers to language grid cards
+      document.querySelectorAll('.lang-card').forEach(card => {
+        const onClickAttr = card.getAttribute('onclick') || '';
+        const match = onClickAttr.match(/selectLang\('([^']+)'\)/);
+        if (match) {
+          const langKey = match[1];
+          card.setAttribute('data-lang', langKey);
+          card.onclick = (e) => {
+            e.preventDefault();
+            selectLang(langKey, true);
+          };
+        }
+      });
+
+      // Handle initial language from URL hash
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (hash && languages[hash]) {
+        selectLang(hash, false);
+      } else {
+        selectLang('python', false);
+      }
+    });
+  </script>
+</body>
+</html>
