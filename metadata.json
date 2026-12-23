@@ -1,5 +1,6 @@
 {
   "name": "USEAS Multi-Language Compiler",
-  "description": "Multi-language online compiler workspace with a built-in HTML/CSS/JS live runner and OneCompiler embeds.",
-  "requestFramePermissions": []
+  "description": "Multi-language online compiler workspace with a built-in HTML/CSS/JS live runner, 2D/3D visual memory tracer, and semantic code snippet search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
