@@ -1314,6 +1314,336 @@
     }
     .btn-snippets:hover { background: #ede9fe; border-color: #8b5cf6; }
 
+    .btn-deep {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #fff;
+      border: 1px solid #4338ca;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.22);
+    }
+    .btn-deep:hover {
+      background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+      color: #fff;
+    }
+    .addr-chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #4338ca;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 5px;
+      padding: 1px 6px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .cell-addr {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 600;
+      color: #4f46e5;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+    .cube-3d-cell.hot .cell-addr { color: #dcfce7; }
+    .compact-flow-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .compact-summary-note {
+      font-size: calc(12px * var(--output-scale));
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.5;
+    }
+    .mem-explain-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .modal-card.wide {
+      width: min(1080px, 96vw);
+      max-height: 92vh;
+    }
+    .deep-note-bar {
+      font-size: 11.5px;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 11px;
+    }
+    .deep-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 9px;
+    }
+    .deep-kpi {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .deep-kpi-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: #4338ca;
+    }
+    .deep-kpi-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .deep-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .deep-tab-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+    .deep-tab-btn.active {
+      background: #4f46e5;
+      color: #fff;
+      border-color: #4338ca;
+    }
+    .deep-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .deep-section.hidden { display: none; }
+    .deep-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e1b4b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .deep-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .deep-step-item {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #6366f1;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: #0f172a;
+    }
+    .deep-step-item.is-output {
+      border-left-color: #059669;
+      background: #f0fdf4;
+    }
+    .deep-step-item.is-updated {
+      border-left-color: #d97706;
+      background: #fffbeb;
+    }
+    .deep-step-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .deep-math-chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #065f46;
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      border-radius: 6px;
+      padding: 2px 7px;
+      display: inline-block;
+    }
+    .deep-addr-wrap {
+      overflow-x: auto;
+      max-height: 320px;
+      overflow-y: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+    }
+    .deep-3d-stage {
+      perspective: 1200px;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.14), transparent 68%),
+        linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+      border: 1px solid #312e81;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      padding: 36px 24px;
+    }
+    .deep-3d-stage:active { cursor: grabbing; }
+    .deep-3d-world {
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--deep-rx, 28deg)) rotateY(var(--deep-ry, -22deg));
+      transition: transform 0.08s linear;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 100%;
+    }
+    .deep-3d-group {
+      transform-style: preserve-3d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .deep-3d-group-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #c7d2fe;
+      letter-spacing: 0.4px;
+      background: rgba(30, 27, 75, 0.85);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      border-radius: 999px;
+      padding: 2px 10px;
+      transform: translateZ(16px);
+    }
+    .deep-3d-box-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 780px;
+      transform-style: preserve-3d;
+    }
+    .mem-box-3d {
+      position: relative;
+      min-width: 106px;
+      padding: 10px 10px 9px;
+      border-radius: 9px;
+      background: linear-gradient(155deg, #ffffff 0%, #eef2ff 100%);
+      border: 2px solid #6366f1;
+      box-shadow:
+        5px 6px 0 #4338ca,
+        8px 11px 18px rgba(0, 0, 0, 0.38);
+      font-family: var(--font-mono);
+      text-align: center;
+      transform: translateZ(14px);
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .mem-box-3d:hover {
+      transform: translateZ(30px) scale(1.05);
+      box-shadow:
+        6px 8px 0 #312e81,
+        0 0 22px rgba(129, 140, 248, 0.7);
+    }
+    .mem-box-3d.is-updated {
+      background: linear-gradient(155deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #d97706;
+      box-shadow:
+        5px 6px 0 #b45309,
+        8px 11px 18px rgba(0, 0, 0, 0.38);
+    }
+    .mem-box-3d.is-output {
+      background: linear-gradient(155deg, #ecfdf5 0%, #d1fae5 100%);
+      border-color: #059669;
+      box-shadow:
+        5px 6px 0 #047857,
+        0 0 18px rgba(16, 185, 129, 0.45);
+      transform: translateZ(24px);
+    }
+    .mem-box-3d-addr {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #4338ca;
+      background: rgba(224, 231, 255, 0.9);
+      border-radius: 4px;
+      padding: 1px 5px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .mem-box-3d.is-output .mem-box-3d-addr { color: #065f46; background: rgba(167, 243, 208, 0.85); }
+    .mem-box-3d.is-updated .mem-box-3d-addr { color: #92400e; background: rgba(253, 230, 138, 0.85); }
+    .mem-box-3d-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1e293b;
+      word-break: break-all;
+    }
+    .mem-box-3d-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 2px 0;
+      word-break: break-word;
+    }
+    .mem-box-3d-size {
+      font-size: 9px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .deep-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .deep-legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
     @media (max-width: 860px) {
       .workspace, .workspace.swapped { flex-direction: column; }
       #editorPane { width: 100% !important; height: 42%; }
@@ -1321,6 +1651,7 @@
       .resizer::after { width: 36px; height: 2px; }
       #outputPane { width: 100% !important; height: 58%; }
       .choice-grid { grid-template-columns: 1fr; }
+      .deep-hero-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -1413,8 +1744,15 @@
             <iframe id="previewFrame" sandbox="allow-scripts" title="HTML Preview"></iframe>
             <div id="sqlContainer"></div>
             <div class="output-flow-card">
-              <div class="section-title" style="margin-bottom:0;">How Output Was Produced (Line → Code → Variables → Output)</div>
-              <div id="outputSummaryList" style="display:flex; flex-direction:column; gap:7px;"></div>
+              <div class="compact-flow-head">
+                <div class="section-title" style="margin-bottom:0;">Quick Summary &amp; Output</div>
+                <div class="btn-group">
+                  <button id="toggleOutputFlowBtn" class="btn" type="button" style="padding:4px 9px; font-size:11.5px;">Show Steps</button>
+                  <button class="btn btn-deep open-deep-explain-btn" type="button" style="padding:5px 11px; font-size:11.5px;">Deep Explain</button>
+                </div>
+              </div>
+              <div id="outputQuickSummary" class="compact-summary-note">Click <strong>Run</strong> to see a short summary, then click <strong>Deep Explain</strong> for simple math, output steps, RAM addresses, and 3D memory boxes.</div>
+              <div id="outputSummaryList" style="display:none; flex-direction:column; gap:7px;"></div>
             </div>
           </div>
 
@@ -1453,6 +1791,7 @@
               <div class="btn-group">
                 <button id="view2DBtn" class="btn active" type="button">2D Grid &amp; Slices</button>
                 <button id="view3DBtn" class="btn" type="button">3D Perspective Cube</button>
+                <button class="btn btn-deep open-deep-explain-btn" type="button">Deep Explain</button>
               </div>
             </div>
 
@@ -1460,13 +1799,19 @@
             <div id="structuresContainer"></div>
 
             <div>
-              <div class="section-title">Variables — Values, Origins &amp; Output Impact</div>
+              <div class="section-title">Variables — Values, Addresses &amp; Output Impact</div>
               <div id="varsGrid" class="vars-grid"></div>
             </div>
 
             <div id="memoryExplainBlock" class="mem-explain-box">
-              <div class="mem-explain-head"># Explanation (Code &amp; Memory Context — Full View)</div>
-              <div id="memoryExplainList" class="mem-explain-list"></div>
+              <div class="mem-explain-head">
+                <span># Explanation (Code &amp; Memory Context)</span>
+                <div class="btn-group">
+                  <button id="toggleMemExplainBtn" class="btn" type="button" style="padding:3px 8px; font-size:11px;">Show Details</button>
+                  <button class="btn btn-deep open-deep-explain-btn" type="button" style="padding:3px 9px; font-size:11px;">Deep Explain</button>
+                </div>
+              </div>
+              <div id="memoryExplainList" class="mem-explain-list" style="display:none;"></div>
             </div>
 
             <div class="output-flow-card">
@@ -1482,7 +1827,10 @@
 
           <!-- TAB 3: FULL EXPLANATION -->
           <div id="panel-explain" class="tab-panel">
-            <div id="solveSummaryCard" class="summary-hero"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div id="solveSummaryCard" class="summary-hero" style="flex:1; min-width:240px;"></div>
+              <button class="btn btn-deep open-deep-explain-btn" type="button" style="padding:9px 14px; font-size:12.5px;">Open Deep Explain &amp; 3D Boxes</button>
+            </div>
 
             <div>
               <div class="section-title">How It Compiles &amp; Executes</div>
@@ -1527,6 +1875,62 @@
           </button>
         </div>
         <div style="font-size:11.5px; color:#64748b;">Tip: You can switch between 2D and 3D anytime inside the Visual Memory tab.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEEP EXPLAIN MODAL: SIMPLE MATH, OUTPUT STORY, RAM ADDRESSES & 3D MEMORY BOXES -->
+  <div id="deepExplainModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deepExplainTitle">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h2 id="deepExplainTitle">Deep Explain — How It Calculates, Output &amp; 3D Memory Boxes</h2>
+        <button id="closeDeepExplainBtn" class="btn" type="button">Close</button>
+      </div>
+      <div class="modal-body" id="deepExplainBody">
+        <div class="deep-note-bar">Memory addresses shown below (like <code>0x1000</code>, <code>0x1004</code>) are <strong>simulated visual RAM addresses</strong> to help you see clearly which box stores each value.</div>
+        <div id="deepHeroGrid" class="deep-hero-grid"></div>
+        <div class="deep-tabs" id="deepTabs">
+          <button type="button" class="deep-tab-btn active" data-deep-tab="all">All Sections</button>
+          <button type="button" class="deep-tab-btn" data-deep-tab="math">What Is Added &amp; How</button>
+          <button type="button" class="deep-tab-btn" data-deep-tab="output">Output Explanation</button>
+          <button type="button" class="deep-tab-btn" data-deep-tab="addresses">Memory Boxes &amp; Addresses</button>
+          <button type="button" class="deep-tab-btn" data-deep-tab="3d">3D Memory Boxes</button>
+        </div>
+
+        <section class="deep-section" data-deep-section="math">
+          <div class="deep-section-title">1. Simple Step-by-Step Story — Which Values Are Added &amp; How Results Come</div>
+          <div id="deepMathSteps" class="deep-step-list"></div>
+        </section>
+
+        <section class="deep-section" data-deep-section="output">
+          <div class="deep-section-title">2. Output Explanation — What Gets Printed &amp; How It Arrives</div>
+          <div id="deepOutputSteps" class="deep-step-list"></div>
+        </section>
+
+        <section class="deep-section" data-deep-section="addresses">
+          <div class="deep-section-title">3. Stored Memory Boxes &amp; Simulated RAM Addresses</div>
+          <div id="deepAddressTableWrap" class="deep-addr-wrap"></div>
+        </section>
+
+        <section class="deep-section" data-deep-section="3d">
+          <div class="deep-section-title">
+            <span>4. Interactive 3D Memory Boxes &amp; Addresses</span>
+            <span class="deep-legend">
+              <span><i class="deep-legend-dot" style="background:#6366f1;"></i>Stored</span>
+              <span><i class="deep-legend-dot" style="background:#d97706;"></i>Updated</span>
+              <span><i class="deep-legend-dot" style="background:#059669;"></i>Used in Output</span>
+            </span>
+          </div>
+          <div class="scene-3d-controls">
+            <label>Tilt X <input type="range" id="deepRxRange" min="-10" max="62" value="28" /></label>
+            <label>Rotate Y <input type="range" id="deepRyRange" min="-65" max="65" value="-22" /></label>
+            <button type="button" class="btn" id="deepReset3DBtn" style="padding:3px 9px; font-size:11px;">Reset Angle</button>
+            <span style="color:#64748b; font-size:11px;">Drag the dark 3D stage to spin all memory boxes</span>
+          </div>
+          <div class="deep-3d-stage" id="deep3DStage">
+            <div class="deep-3d-world" id="deep3DWorld"></div>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -2005,6 +2409,8 @@ print(f"FACT({n})={fact}")`
     const stderrBox = document.getElementById("stderrBox");
     const previewFrame = document.getElementById("previewFrame");
     const sqlContainer = document.getElementById("sqlContainer");
+    const outputQuickSummary = document.getElementById("outputQuickSummary");
+    const toggleOutputFlowBtn = document.getElementById("toggleOutputFlowBtn");
     const outputSummaryList = document.getElementById("outputSummaryList");
 
     const stepFirstBtn = document.getElementById("stepFirstBtn");
@@ -2024,6 +2430,7 @@ print(f"FACT({n})={fact}")`
     const codeDimensionCard = document.getElementById("codeDimensionCard");
     const structuresContainer = document.getElementById("structuresContainer");
     const varsGrid = document.getElementById("varsGrid");
+    const toggleMemExplainBtn = document.getElementById("toggleMemExplainBtn");
     const memoryExplainList = document.getElementById("memoryExplainList");
     const outputFlowList = document.getElementById("outputFlowList");
     const lineTraceContainer = document.getElementById("lineTraceContainer");
@@ -2033,6 +2440,19 @@ print(f"FACT({n})={fact}")`
     const choose2DBtn = document.getElementById("choose2DBtn");
     const choose3DBtn = document.getElementById("choose3DBtn");
     const closeDimModalBtn = document.getElementById("closeDimModalBtn");
+
+    const deepExplainModal = document.getElementById("deepExplainModal");
+    const closeDeepExplainBtn = document.getElementById("closeDeepExplainBtn");
+    const deepHeroGrid = document.getElementById("deepHeroGrid");
+    const deepTabs = document.getElementById("deepTabs");
+    const deepMathSteps = document.getElementById("deepMathSteps");
+    const deepOutputSteps = document.getElementById("deepOutputSteps");
+    const deepAddressTableWrap = document.getElementById("deepAddressTableWrap");
+    const deep3DStage = document.getElementById("deep3DStage");
+    const deep3DWorld = document.getElementById("deep3DWorld");
+    const deepRxRange = document.getElementById("deepRxRange");
+    const deepRyRange = document.getElementById("deepRyRange");
+    const deepReset3DBtn = document.getElementById("deepReset3DBtn");
 
     const snippetsModal = document.getElementById("snippetsModal");
     const closeSnippetsBtn = document.getElementById("closeSnippetsBtn");
@@ -2056,6 +2476,8 @@ print(f"FACT({n})={fact}")`
     let splitPct = 46;
     let memViewMode = "2d"; // "2d" | "3d"
     let memRx = 56, memRz = -28, memGap = 44;
+    let deepRx = 28, deepRy = -22;
+    let activeDeepTab = "all";
     let layerFilter = "all";
     let activeStepIdx = -1;
     let playTimer = null;
@@ -2066,6 +2488,7 @@ print(f"FACT({n})={fact}")`
       stdout: "",
       vars: {},
       varInfo: {},
+      memoryMap: { totalBytes: 0, totalBoxes: 0, entries: [], byVar: {}, truncated: false },
       steps: [],
       outputFlow: [],
       hotCells: {},
@@ -2286,6 +2709,182 @@ print(f"FACT({n})={fact}")`
         });
       });
       return info;
+    }
+
+    // Deterministic simulated RAM address allocator for learning visualizations
+    function hexAddr(num) {
+      return "0x" + Math.max(0, num).toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function inferSlotSpec(val) {
+      if (typeof val === "boolean") return { typeLabel: "bool", bytes: 1, stride: 4 };
+      if (typeof val === "number") {
+        return Number.isInteger(val)
+          ? { typeLabel: "int", bytes: 4, stride: 4 }
+          : { typeLabel: "float", bytes: 8, stride: 8 };
+      }
+      if (typeof val === "string") {
+        const bytes = Math.max(4, Math.min(64, val.length + 1));
+        return { typeLabel: "string", bytes, stride: Math.ceil(bytes / 4) * 4 };
+      }
+      if (val === null) return { typeLabel: "null", bytes: 4, stride: 4 };
+      if (val === undefined) return { typeLabel: "undef", bytes: 4, stride: 4 };
+      return { typeLabel: "object", bytes: 8, stride: 8 };
+    }
+
+    function buildMemoryMap(vars, varInfo) {
+      let cursor = 0x1000;
+      const MAX_BOXES = 160;
+      const entries = [];
+      const byVar = {};
+      let truncated = false;
+
+      const pushEntry = (item) => {
+        if (entries.length < MAX_BOXES) entries.push(item);
+        else truncated = true;
+      };
+
+      Object.entries(vars || {}).forEach(([name, val]) => {
+        const shape = getValueShape(val);
+        const info = (varInfo || {})[name] || {};
+        const status = info.feedsOutput?.length
+          ? "output"
+          : (info.updatedAt?.length ? "updated" : "declared");
+        const baseNum = cursor;
+        const baseAddr = hexAddr(baseNum);
+        const cellAddrs = {};
+
+        if (shape.kind === "scalar") {
+          const spec = inferSlotSpec(val);
+          cursor += spec.stride;
+          byVar[name] = {
+            name,
+            shapeKind: "scalar",
+            typeLabel: spec.typeLabel,
+            baseAddr,
+            byteSize: spec.bytes,
+            totalBytes: spec.bytes,
+            cellAddrs
+          };
+          pushEntry({
+            group: "Scalar Variables",
+            boxName: name,
+            varName: name,
+            addr: baseAddr,
+            byteSize: spec.bytes,
+            typeLabel: spec.typeLabel,
+            value: val,
+            firstVal: info.firstVal,
+            status,
+            declaredAt: info.declaredAt,
+            updatedAt: info.updatedAt || [],
+            readAt: info.readAt || []
+          });
+        } else if (shape.kind === "1d") {
+          let totalBytes = 0;
+          val.forEach((cellVal, i) => {
+            const spec = inferSlotSpec(cellVal);
+            const addr = hexAddr(cursor);
+            cellAddrs[String(i)] = addr;
+            cursor += spec.stride;
+            totalBytes += spec.bytes;
+            pushEntry({
+              group: `${name} (${shape.label})`,
+              boxName: `${name}[${i}]`,
+              varName: name,
+              addr,
+              byteSize: spec.bytes,
+              typeLabel: spec.typeLabel,
+              value: cellVal,
+              status,
+              declaredAt: info.declaredAt,
+              updatedAt: info.updatedAt || [],
+              readAt: info.readAt || []
+            });
+          });
+          byVar[name] = {
+            name,
+            shapeKind: "1d",
+            typeLabel: shape.label,
+            baseAddr,
+            byteSize: totalBytes,
+            totalBytes,
+            cellAddrs
+          };
+        } else if (shape.kind === "2d") {
+          let totalBytes = 0;
+          val.forEach((row, r) => {
+            (Array.isArray(row) ? row : []).forEach((cellVal, c) => {
+              const spec = inferSlotSpec(cellVal);
+              const addr = hexAddr(cursor);
+              cellAddrs[`${r}:${c}`] = addr;
+              cursor += spec.stride;
+              totalBytes += spec.bytes;
+              pushEntry({
+                group: `${name} (${shape.label})`,
+                boxName: `${name}[${r}][${c}]`,
+                varName: name,
+                addr,
+                byteSize: spec.bytes,
+                typeLabel: spec.typeLabel,
+                value: cellVal,
+                status,
+                declaredAt: info.declaredAt,
+                updatedAt: info.updatedAt || [],
+                readAt: info.readAt || []
+              });
+            });
+          });
+          byVar[name] = {
+            name,
+            shapeKind: "2d",
+            typeLabel: shape.label,
+            baseAddr,
+            byteSize: totalBytes,
+            totalBytes,
+            cellAddrs
+          };
+        } else {
+          // 3D Cube
+          let totalBytes = 0;
+          val.forEach((layer, z) => {
+            (Array.isArray(layer) ? layer : []).forEach((row, r) => {
+              (Array.isArray(row) ? row : []).forEach((cellVal, c) => {
+                const spec = inferSlotSpec(cellVal);
+                const addr = hexAddr(cursor);
+                cellAddrs[`${z}:${r}:${c}`] = addr;
+                cursor += spec.stride;
+                totalBytes += spec.bytes;
+                pushEntry({
+                  group: `${name} (${shape.label})`,
+                  boxName: `${name}[${z}][${r}][${c}]`,
+                  varName: name,
+                  addr,
+                  byteSize: spec.bytes,
+                  typeLabel: spec.typeLabel,
+                  value: cellVal,
+                  status,
+                  declaredAt: info.declaredAt,
+                  updatedAt: info.updatedAt || [],
+                  readAt: info.readAt || []
+                });
+              });
+            });
+          });
+          byVar[name] = {
+            name,
+            shapeKind: "3d",
+            typeLabel: shape.label,
+            baseAddr,
+            byteSize: totalBytes,
+            totalBytes,
+            cellAddrs
+          };
+        }
+      });
+
+      const totalBytes = Object.values(byVar).reduce((acc, m) => acc + m.totalBytes, 0);
+      return { totalBytes, totalBoxes: entries.length, entries, byVar, truncated };
     }
 
     // =========================================================================
@@ -3640,10 +4239,14 @@ print(f"FACT({n})={fact}")`
       }
 
       const info = lastSnapshot.varInfo || {};
+      const memByVar = lastSnapshot.memoryMap?.byVar || {};
       structuresContainer.innerHTML = structs.map(({ name, val, shape }) => {
         const vInfo = info[name] || {};
+        const vMem = memByVar[name] || { baseAddr: "0x1000", totalBytes: 0, cellAddrs: {} };
         const lineMeta = vInfo.declaredAt ? `Declared Line ${vInfo.declaredAt}` : "In memory";
+        const addrBadge = `<span class="addr-chip" title="Simulated start RAM address">${escapeHtml(vMem.baseAddr)} · ${vMem.totalBytes}B</span>`;
         const isHot = (key) => activeHotKey === key || Boolean((lastSnapshot.hotCells || {})[key]);
+        const getCellAddr = (coordKey) => vMem.cellAddrs?.[coordKey] || vMem.baseAddr;
 
         if (memViewMode === "2d") {
           if (shape.kind === "1d") {
@@ -3651,12 +4254,13 @@ print(f"FACT({n})={fact}")`
               <div class="struct-card">
                 <div class="var-meta">
                   <span class="var-name">${escapeHtml(name)} — ${shape.label}</span>
-                  <span class="usage-chip">${escapeHtml(lineMeta)}</span>
+                  <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">${addrBadge}<span class="usage-chip">${escapeHtml(lineMeta)}</span></div>
                 </div>
                 <div class="array-row">
                   ${val.map((c, i) => {
                     const key = `${name}:${i}`;
-                    return `<div class="cell ${isHot(key) ? "hot" : ""}" title="${name}[${i}] = ${escapeHtml(formatVal(c))}"><div class="cell-idx">[${i}]</div><div class="cell-val">${escapeHtml(formatVal(c))}</div></div>`;
+                    const cAddr = getCellAddr(String(i));
+                    return `<div class="cell ${isHot(key) ? "hot" : ""}" title="${name}[${i}] = ${escapeHtml(formatVal(c))} at ${escapeHtml(cAddr)}"><div class="cell-idx">[${i}]</div><div class="cell-val">${escapeHtml(formatVal(c))}</div><div class="cell-addr">${escapeHtml(cAddr)}</div></div>`;
                   }).join("")}
                 </div>
               </div>`;
@@ -3669,19 +4273,20 @@ print(f"FACT({n})={fact}")`
               gridHtml += `<div class="axis-hdr">[${r}]</div>`;
               row.forEach((cellVal, c) => {
                 const key = `${name}:${r}:${c}`;
+                const cAddr = getCellAddr(`${r}:${c}`);
                 const touchedLines = (lastSnapshot.hotCells || {})[key];
-                const title = `${name}[${r}][${c}] = ${formatVal(cellVal)}${touchedLines ? ` (accessed line ${touchedLines.join(",")})` : ""}`;
-                gridHtml += `<div class="m-cell ${isHot(key) ? "hot" : ""}" title="${escapeHtml(title)}">${escapeHtml(formatVal(cellVal))}</div>`;
+                const title = `${name}[${r}][${c}] = ${formatVal(cellVal)} @ ${cAddr}${touchedLines ? ` (accessed line ${touchedLines.join(",")})` : ""}`;
+                gridHtml += `<div class="m-cell ${isHot(key) ? "hot" : ""}" title="${escapeHtml(title)}"><div>${escapeHtml(formatVal(cellVal))}</div><div class="cell-addr">${escapeHtml(cAddr)}</div></div>`;
               });
             });
             return `
               <div class="struct-card">
                 <div class="var-meta">
                   <span class="var-name">${escapeHtml(name)} — ${shape.label}</span>
-                  <span class="usage-chip">${escapeHtml(lineMeta)}</span>
+                  <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">${addrBadge}<span class="usage-chip">${escapeHtml(lineMeta)}</span></div>
                 </div>
                 <div class="matrix-2d-wrap">
-                  <div class="matrix-grid" style="grid-template-columns: auto repeat(${cols}, minmax(52px, auto));">${gridHtml}</div>
+                  <div class="matrix-grid" style="grid-template-columns: auto repeat(${cols}, minmax(60px, auto));">${gridHtml}</div>
                 </div>
               </div>`;
           }
@@ -3694,22 +4299,23 @@ print(f"FACT({n})={fact}")`
               gHtml += `<div class="axis-hdr">[${r}]</div>`;
               row.forEach((cellVal, c) => {
                 const key = `${name}:${z}:${r}:${c}`;
+                const cAddr = getCellAddr(`${z}:${r}:${c}`);
                 const touchedLines = (lastSnapshot.hotCells || {})[key];
-                const title = `${name}[${z}][${r}][${c}] = ${formatVal(cellVal)}${touchedLines ? ` (line ${touchedLines.join(",")})` : ""}`;
-                gHtml += `<div class="m-cell ${isHot(key) ? "hot" : ""}" title="${escapeHtml(title)}">${escapeHtml(formatVal(cellVal))}</div>`;
+                const title = `${name}[${z}][${r}][${c}] = ${formatVal(cellVal)} @ ${cAddr}${touchedLines ? ` (line ${touchedLines.join(",")})` : ""}`;
+                gHtml += `<div class="m-cell ${isHot(key) ? "hot" : ""}" title="${escapeHtml(title)}"><div>${escapeHtml(formatVal(cellVal))}</div><div class="cell-addr">${escapeHtml(cAddr)}</div></div>`;
               });
             });
             return `
               <div class="cube-slice-card">
                 <div class="cube-slice-title">Layer z=${z} — ${escapeHtml(name)}[${z}][r][c]</div>
-                <div class="matrix-grid" style="grid-template-columns: auto repeat(${cols}, minmax(48px, auto));">${gHtml}</div>
+                <div class="matrix-grid" style="grid-template-columns: auto repeat(${cols}, minmax(56px, auto));">${gHtml}</div>
               </div>`;
           }).join("");
           return `
             <div class="struct-card">
               <div class="var-meta">
                 <span class="var-name">${escapeHtml(name)} — ${shape.label} (2D Slices)</span>
-                <span class="usage-chip">${escapeHtml(lineMeta)}</span>
+                <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">${addrBadge}<span class="usage-chip">${escapeHtml(lineMeta)}</span></div>
               </div>
               <div class="cube-slices-2d">${layersHtml}</div>
             </div>`;
@@ -3734,18 +4340,20 @@ print(f"FACT({n})={fact}")`
         if (shape.kind === "1d") {
           stageBody = `<div class="array-3d-wrap">${val.map((c, i) => {
             const key = `${name}:${i}`;
-            return `<div class="array-3d-block ${isHot(key) ? "hot" : ""}"><div class="cell-idx">[${i}]</div><div class="cell-val">${escapeHtml(formatVal(c))}</div></div>`;
+            const cAddr = getCellAddr(String(i));
+            return `<div class="array-3d-block ${isHot(key) ? "hot" : ""}" title="${name}[${i}] = ${escapeHtml(formatVal(c))} @ ${escapeHtml(cAddr)}"><div class="cell-idx">[${i}]</div><div class="cell-val">${escapeHtml(formatVal(c))}</div><div class="cell-addr">${escapeHtml(cAddr)}</div></div>`;
           }).join("")}</div>`;
         } else if (shape.kind === "2d") {
           const cols = val[0]?.length || 1;
           const cells = val.flatMap((row, r) => row.map((v, c) => {
             const key = `${name}:${r}:${c}`;
-            return `<div class="cube-3d-cell ${isHot(key) ? "hot" : ""}" title="${name}[${r}][${c}] = ${escapeHtml(formatVal(v))}">${escapeHtml(formatVal(v))}<span>[${r}][${c}]</span></div>`;
+            const cAddr = getCellAddr(`${r}:${c}`);
+            return `<div class="cube-3d-cell ${isHot(key) ? "hot" : ""}" style="height:44px; min-width:56px;" title="${name}[${r}][${c}] = ${escapeHtml(formatVal(v))} @ ${escapeHtml(cAddr)}">${escapeHtml(formatVal(v))}<span>[${r}][${c}]</span><div class="cell-addr">${escapeHtml(cAddr)}</div></div>`;
           })).join("");
           stageBody = `
             <div class="layer-3d-plane layer-0" style="position:relative; transform:translateZ(0px);">
               <div class="layer-3d-badge">${escapeHtml(name)} (2D Elevated Plane)</div>
-              <div style="display:grid; grid-template-columns:repeat(${cols}, 52px); gap:6px;">${cells}</div>
+              <div style="display:grid; grid-template-columns:repeat(${cols}, 58px); gap:6px;">${cells}</div>
             </div>`;
         } else {
           // True stacked 3D cube layers!
@@ -3757,12 +4365,13 @@ print(f"FACT({n})={fact}")`
             const dimmed = layerFilter !== "all" && String(layerFilter) !== String(z);
             const cells = layer.flatMap((row, r) => row.map((v, c) => {
               const key = `${name}:${z}:${r}:${c}`;
-              return `<div class="cube-3d-cell ${isHot(key) ? "hot" : ""}" title="${name}[${z}][${r}][${c}] = ${escapeHtml(formatVal(v))}">${escapeHtml(formatVal(v))}<span>[${z}][${r}][${c}]</span></div>`;
+              const cAddr = getCellAddr(`${z}:${r}:${c}`);
+              return `<div class="cube-3d-cell ${isHot(key) ? "hot" : ""}" style="height:44px; min-width:56px;" title="${name}[${z}][${r}][${c}] = ${escapeHtml(formatVal(v))} @ ${escapeHtml(cAddr)}">${escapeHtml(formatVal(v))}<span>[${z}][${r}][${c}]</span><div class="cell-addr">${escapeHtml(cAddr)}</div></div>`;
             })).join("");
             return `
               <div class="layer-3d-plane layer-${z % 4} ${dimmed ? "dimmed" : ""}" style="transform: translateZ(${zPx}px);">
                 <div class="layer-3d-badge">Layer z=${z}</div>
-                <div style="display:grid; grid-template-columns:repeat(${cols}, 50px); gap:6px;">${cells}</div>
+                <div style="display:grid; grid-template-columns:repeat(${cols}, 56px); gap:6px;">${cells}</div>
               </div>`;
           }).join("");
         }
@@ -3772,7 +4381,7 @@ print(f"FACT({n})={fact}")`
           <div class="struct-card">
             <div class="var-meta">
               <span class="var-name">${escapeHtml(name)} — ${shape.label} (Interactive 3D)</span>
-              <span class="usage-chip">${escapeHtml(lineMeta)}</span>
+              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">${addrBadge}<span class="usage-chip">${escapeHtml(lineMeta)}</span></div>
             </div>
             ${controls}
             <div class="scene-3d-stage" style="min-height:${stageHeight}px;">
@@ -3895,12 +4504,14 @@ print(f"FACT({n})={fact}")`
       renderDimensionCodeCard(snap);
       renderStructures(displayVars, activeHotKey);
 
-      // Scalar + structured Variable Cards
+      // Scalar + structured Variable Cards (with simulated RAM address chips)
       const varEntries = Object.entries(displayVars || {});
+      const memByVar = snap.memoryMap?.byVar || {};
       varsGrid.innerHTML = varEntries.length
         ? varEntries.map(([name, val]) => {
             const shape = getValueShape(val);
             const info = varInfo[name] || {};
+            const vMem = memByVar[name] || { baseAddr: "0x1000", totalBytes: 4 };
             const isChangedNow = activeStep && activeStep.varName === name;
             const badgeCls = isChangedNow
               ? "updated"
@@ -3914,9 +4525,8 @@ print(f"FACT({n})={fact}")`
                   ? `<div class="var-delta">Start ${escapeHtml(formatVal(info.firstVal))} → Final ${escapeHtml(formatVal(val))} (${info.history.length} writes)</div>`
                   : "");
             const declStr = info.declaredAt ? `Line ${info.declaredAt}` : "—";
-            const updStr = info.updatedAt?.length ? `Lines ${info.updatedAt.join(", ")}` : "None (constant)";
-            const readStr = info.readAt?.length ? `Lines ${info.readAt.join(", ")}` : "—";
-            const outStr = info.feedsOutput?.length ? info.feedsOutput.slice(0, 3).map(o => `"${o}"`).join(", ") : "Used internally";
+            const updStr = info.updatedAt?.length ? `Lines ${info.updatedAt.join(", ")}` : "None";
+            const outStr = info.feedsOutput?.length ? info.feedsOutput.slice(0, 2).map(o => `"${o}"`).join(", ") : "Internal";
             return `
               <div class="var-card ${isChangedNow ? "changed" : ""}">
                 <div class="var-meta">
@@ -3925,10 +4535,12 @@ print(f"FACT({n})={fact}")`
                 </div>
                 <div class="var-val">${escapeHtml(shape.kind === "scalar" ? formatVal(val) : shape.label)}</div>
                 ${deltaHtml}
-                <div class="var-meta-sub"><strong>Type:</strong> ${escapeHtml(shape.label)}</div>
-                <div class="var-meta-sub"><strong>Declared:</strong> ${escapeHtml(declStr)} &nbsp;|&nbsp; <strong>Updated:</strong> ${escapeHtml(updStr)}</div>
-                <div class="var-meta-sub"><strong>Read at:</strong> ${escapeHtml(readStr)}</div>
-                <div class="var-meta-sub"><strong>Output impact:</strong> ${escapeHtml(outStr)}</div>
+                <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap; margin-top:2px;">
+                  <span class="addr-chip" title="Simulated RAM address">Box ${escapeHtml(vMem.baseAddr)}</span>
+                  <span class="usage-chip">${vMem.totalBytes} B</span>
+                </div>
+                <div class="var-meta-sub"><strong>Lines:</strong> Decl ${escapeHtml(declStr)} · Upd ${escapeHtml(updStr)}</div>
+                <div class="var-meta-sub"><strong>Output:</strong> ${escapeHtml(outStr)}</div>
               </div>`;
           }).join("")
         : `<div style="color:#64748b; font-size:0.9em;">No variables detected.</div>`;
@@ -3983,6 +4595,14 @@ print(f"FACT({n})={fact}")`
         : `<div style="color:#64748b; font-size:0.9em;">No output lines produced yet. Click Run to inspect how stdout is built.</div>`;
       outputSummaryList.innerHTML = flowHtml;
       outputFlowList.innerHTML = flowHtml;
+
+      // Compact default summary inside Output tab
+      const memMap = snap.memoryMap || { totalBytes: 0, totalBoxes: 0 };
+      const outLines = (snap.stdout || "").split("\n").filter(Boolean);
+      const lastOut = outLines.length ? outLines[outLines.length - 1] : "(no output)";
+      outputQuickSummary.innerHTML = steps.length
+        ? `<strong>${varEntries.length}</strong> variable(s) stored across <strong>${memMap.totalBoxes}</strong> memory box(es) (<strong>${memMap.totalBytes} B</strong> simulated) · Final output: <code>${escapeHtml(lastOut)}</code>. Click <strong>Deep Explain</strong> to see exact additions, RAM addresses, and 3D memory boxes.`
+        : `Click <strong>Run</strong> to execute your code and unlock <strong>Deep Explain</strong> with simple calculations, output steps, RAM addresses, and 3D memory boxes.`;
 
       // Execution Trace Table (clickable rows jump scrubber!)
       const traceTableHtml = steps.length
@@ -4123,7 +4743,7 @@ print(f"FACT({n})={fact}")`
         stderrBox.classList.add("show");
         statusBadge.textContent = "Syntax Error";
         statusBadge.classList.add("error");
-        lastSnapshot = { code, lang, stdout: "", vars: {}, varInfo: {}, steps: [], outputFlow: [], hotCells: {} };
+        lastSnapshot = { code, lang, stdout: "", vars: {}, varInfo: {}, memoryMap: { totalBytes: 0, totalBoxes: 0, entries: [], byVar: {}, truncated: false }, steps: [], outputFlow: [], hotCells: {} };
         activeStepIdx = -1;
         renderAllPanels(lastSnapshot);
         return;
@@ -4137,12 +4757,14 @@ print(f"FACT({n})={fact}")`
         else res = runMultiLangInterpreter(code, lang);
 
         const varInfo = buildVarInfo(res.steps || [], res.vars || {});
+        const memoryMap = buildMemoryMap(res.vars || {}, varInfo);
         lastSnapshot = {
           code,
           lang,
           stdout: res.stdout,
           vars: res.vars || {},
           varInfo,
+          memoryMap,
           steps: res.steps || [],
           outputFlow: res.outputFlow || [],
           hotCells: res.hotCells || {},
@@ -4188,7 +4810,7 @@ print(f"FACT({n})={fact}")`
       previewFrame.srcdoc = "";
       previewFrame.classList.remove("show");
       sqlContainer.innerHTML = "";
-      lastSnapshot = { code: "", lang: languageSelect.value, stdout: "", vars: {}, varInfo: {}, steps: [], outputFlow: [], hotCells: {} };
+      lastSnapshot = { code: "", lang: languageSelect.value, stdout: "", vars: {}, varInfo: {}, memoryMap: { totalBytes: 0, totalBoxes: 0, entries: [], byVar: {}, truncated: false }, steps: [], outputFlow: [], hotCells: {} };
       activeStepIdx = -1;
       statusBadge.textContent = "Cleared";
       statusBadge.classList.remove("error");
@@ -4351,6 +4973,253 @@ print(f"FACT({n})={fact}")`
     });
     closeDimModalBtn.addEventListener("click", () => dimChoiceModal.classList.remove("open"));
     dimChoiceModal.addEventListener("click", (e) => { if (e.target === dimChoiceModal) dimChoiceModal.classList.remove("open"); });
+
+    // =========================================================================
+    // 11C. DEEP EXPLAIN MODAL (SIMPLE MATH, OUTPUT STORY, ADDRESSES & 3D BOXES)
+    // =========================================================================
+    function applyDeepTab(tabKey) {
+      activeDeepTab = tabKey || "all";
+      deepTabs.querySelectorAll(".deep-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.deepTab === activeDeepTab);
+      });
+      deepExplainModal.querySelectorAll("[data-deep-section]").forEach(sec => {
+        const show = activeDeepTab === "all" || sec.dataset.deepSection === activeDeepTab;
+        sec.classList.toggle("hidden", !show);
+      });
+    }
+
+    function applyDeepAngles() {
+      document.documentElement.style.setProperty("--deep-rx", deepRx + "deg");
+      document.documentElement.style.setProperty("--deep-ry", deepRy + "deg");
+      deepRxRange.value = Math.round(deepRx);
+      deepRyRange.value = Math.round(deepRy);
+    }
+
+    function formatSimpleChange(step, memByVar) {
+      const name = step.varName;
+      const vMem = (memByVar || {})[name];
+      const addrText = vMem ? `Box ${vMem.baseAddr}` : "memory";
+      if (step.action === "DECLARED") {
+        const shape = getValueShape(step.newVal);
+        if (shape.kind !== "scalar") {
+          return {
+            mathBadge: `${name} = ${shape.label}`,
+            sentence: `Created ${shape.label} "${name}" starting at ${addrText} (${vMem ? vMem.totalBytes : 0} bytes).`
+          };
+        }
+        return {
+          mathBadge: `${name} = ${formatVal(step.newVal)}`,
+          sentence: `Created box "${name}" at ${addrText} and put starting value ${formatVal(step.newVal)} inside it.`
+        };
+      }
+      if (step.action === "UPDATED") {
+        const oldV = step.oldVal;
+        const newV = step.newVal;
+        if (typeof oldV === "number" && typeof newV === "number") {
+          const diff = Number((newV - oldV).toFixed(6));
+          if (diff > 0) {
+            return {
+              mathBadge: `${oldV} + ${diff} = ${newV}`,
+              sentence: `"${name}" (at ${addrText}) started at ${oldV}, added +${diff}, so now it holds ${newV}.`
+            };
+          }
+          if (diff < 0) {
+            return {
+              mathBadge: `${oldV} - ${Math.abs(diff)} = ${newV}`,
+              sentence: `"${name}" (at ${addrText}) started at ${oldV}, subtracted ${Math.abs(diff)}, so now it holds ${newV}.`
+            };
+          }
+          return {
+            mathBadge: `${oldV} → ${newV}`,
+            sentence: `"${name}" (at ${addrText}) stayed at ${newV}.`
+          };
+        }
+        if (typeof oldV === "string" && typeof newV === "string" && newV.startsWith(oldV) && newV.length > oldV.length) {
+          const added = newV.slice(oldV.length);
+          return {
+            mathBadge: `${JSON.stringify(oldV)} + ${JSON.stringify(added)} = ${JSON.stringify(newV)}`,
+            sentence: `Appended ${JSON.stringify(added)} to "${name}" (at ${addrText}) so now it holds ${JSON.stringify(newV)}.`
+          };
+        }
+        return {
+          mathBadge: `${formatVal(oldV)} → ${formatVal(newV)}`,
+          sentence: `Updated box "${name}" (at ${addrText}) from ${formatVal(oldV)} to ${formatVal(newV)}.`
+        };
+      }
+      if (step.action === "OUTPUT") {
+        return {
+          mathBadge: `OUTPUT → ${step.output || "(empty)"}`,
+          sentence: `Read ${(step.varsRead || []).length ? step.varsRead.join(", ") : "direct value"} and printed ${JSON.stringify(step.output || "")}.`
+        };
+      }
+      return {
+        mathBadge: step.action,
+        sentence: step.note || `Executed line ${step.line}.`
+      };
+    }
+
+    function openDeepExplain(tabKey = "all") {
+      const snap = lastSnapshot || {};
+      const steps = snap.steps || [];
+      const memMap = snap.memoryMap || buildMemoryMap(snap.vars || {}, snap.varInfo || {});
+      const memByVar = memMap.byVar || {};
+      const flow = snap.outputFlow || [];
+      const outLines = (snap.stdout || "").split("\n").filter(Boolean);
+      const varCount = Object.keys(snap.vars || {}).length;
+      const finalOutPreview = outLines.length ? outLines[outLines.length - 1] : "(none)";
+
+      deepHeroGrid.innerHTML = `
+        <div class="deep-kpi"><span class="deep-kpi-label">Final Output</span><span class="deep-kpi-val">${escapeHtml(finalOutPreview)}</span></div>
+        <div class="deep-kpi"><span class="deep-kpi-label">Variables</span><span class="deep-kpi-val">${varCount}</span></div>
+        <div class="deep-kpi"><span class="deep-kpi-label">Memory Boxes</span><span class="deep-kpi-val">${memMap.totalBoxes}${memMap.truncated ? "+" : ""}</span></div>
+        <div class="deep-kpi"><span class="deep-kpi-label">Simulated Size</span><span class="deep-kpi-val">${memMap.totalBytes} bytes</span></div>
+      `;
+
+      // 1. Simple step-by-step calculations & value changes
+      const calcSteps = steps.filter(s => s.action === "DECLARED" || s.action === "UPDATED" || s.action === "OUTPUT");
+      deepMathSteps.innerHTML = calcSteps.length
+        ? calcSteps.map((s) => {
+            const info = formatSimpleChange(s, memByVar);
+            const cls = s.action === "OUTPUT" ? "is-output" : (s.action === "UPDATED" ? "is-updated" : "");
+            return `
+              <div class="deep-step-item ${cls}">
+                <div class="deep-step-top">
+                  <span class="flow-line-chip">Line ${s.line}</span>
+                  <span class="mem-badge badge-${s.action.toLowerCase()}">${escapeHtml(s.action)}</span>
+                  <span class="deep-math-chip">${escapeHtml(info.mathBadge)}</span>
+                  <code style="font-family:var(--font-mono); font-size:11.5px; color:#334155;">${escapeHtml(s.code)}</code>
+                </div>
+                <div>${escapeHtml(info.sentence)}</div>
+              </div>`;
+          }).join("")
+        : `<div class="compact-summary-note">Run your code first to see each addition, assignment, and output step here.</div>`;
+
+      // 2. Output Explanation
+      deepOutputSteps.innerHTML = flow.length
+        ? flow.map((f, idx) => {
+            const usedTags = (f.varsUsed || []).map(v => {
+              const base = String(v).split("=")[0].trim();
+              const addr = memByVar[base]?.baseAddr;
+              return `<span class="mapping-tag">${escapeHtml(v)}${addr ? ` (${escapeHtml(addr)})` : ""}</span>`;
+            }).join(" ");
+            return `
+              <div class="deep-step-item is-output">
+                <div class="deep-step-top">
+                  <span class="usage-chip">Output #${idx + 1}</span>
+                  <span class="flow-line-chip">Line ${escapeHtml(f.line)}</span>
+                  <code style="font-family:var(--font-mono); color:#1d4ed8; font-weight:700;">${escapeHtml(f.code || "")}</code>
+                  <span>→</span>
+                  <span class="flow-out-chip">${escapeHtml(f.output)}</span>
+                </div>
+                <div><strong>Values used:</strong> ${usedTags || `<span style="color:#64748b;">Direct literal value</span>`}</div>
+                <div style="color:#334155;">${escapeHtml(f.note || "Printed this value to stdout.")}</div>
+              </div>`;
+          }).join("")
+        : `<div class="compact-summary-note">No printed output yet. Run code with print / console.log / echo to see how the output is produced.</div>`;
+
+      // 3. Stored Memory Boxes & Simulated RAM Addresses Table
+      const entries = memMap.entries || [];
+      deepAddressTableWrap.innerHTML = entries.length
+        ? `<table class="trace-table">
+            <thead>
+              <tr>
+                <th>Box / Variable</th>
+                <th>Stored Value</th>
+                <th>Address (Sim)</th>
+                <th>Size</th>
+                <th>Type</th>
+                <th>Lines (Decl / Upd / Read)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${entries.map(e => {
+                const linesDesc = `D: ${e.declaredAt ? "L" + e.declaredAt : "—"} · U: ${e.updatedAt.length ? "L" + e.updatedAt.join(",") : "—"} · R: ${e.readAt.length ? "L" + e.readAt.join(",") : "—"}`;
+                const statusCls = e.status === "output" ? "output" : (e.status === "updated" ? "updated" : "declared");
+                return `<tr>
+                  <td><strong style="font-family:var(--font-mono); color:#1d4ed8;">${escapeHtml(e.boxName)}</strong> <span class="mem-badge badge-${statusCls}">${e.status === "output" ? "OUT" : (e.status === "updated" ? "UPD" : "BOX")}</span></td>
+                  <td style="font-family:var(--font-mono); font-weight:800;">${escapeHtml(formatVal(e.value))}</td>
+                  <td><span class="addr-chip">${escapeHtml(e.addr)}</span></td>
+                  <td style="font-family:var(--font-mono);">${e.byteSize} B</td>
+                  <td>${escapeHtml(e.typeLabel)}</td>
+                  <td style="font-size:11px; color:#475569;">${escapeHtml(linesDesc)}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>${memMap.truncated ? `<div style="padding:8px 10px; font-size:11.5px; color:#64748b; background:#f8fafc;">Showing first ${entries.length} memory boxes to keep the view fast.</div>` : ""}`
+        : `<div style="padding:12px; color:#64748b;">No memory boxes allocated yet.</div>`;
+
+      // 4. Interactive 3D Memory Boxes & Addresses
+      const groups = new Map();
+      entries.forEach(e => {
+        if (!groups.has(e.group)) groups.set(e.group, []);
+        groups.get(e.group).push(e);
+      });
+      deep3DWorld.innerHTML = groups.size
+        ? Array.from(groups.entries()).map(([gName, items]) => `
+            <div class="deep-3d-group">
+              <div class="deep-3d-group-title">${escapeHtml(gName)} · ${items.length} box(es)</div>
+              <div class="deep-3d-box-grid">
+                ${items.slice(0, 48).map(e => {
+                  const boxCls = e.status === "output" ? "is-output" : (e.status === "updated" ? "is-updated" : "");
+                  return `
+                    <div class="mem-box-3d ${boxCls}" title="${escapeHtml(e.boxName)} = ${escapeHtml(formatVal(e.value))} at ${escapeHtml(e.addr)} (${e.byteSize} bytes)">
+                      <div class="mem-box-3d-addr">${escapeHtml(e.addr)}</div>
+                      <div class="mem-box-3d-name">${escapeHtml(e.boxName)}</div>
+                      <div class="mem-box-3d-val">${escapeHtml(formatVal(e.value))}</div>
+                      <div class="mem-box-3d-size">${escapeHtml(e.typeLabel)} · ${e.byteSize}B</div>
+                    </div>`;
+                }).join("")}
+              </div>
+            </div>`).join("")
+        : `<div style="color:#c7d2fe; font-family:var(--font-mono); font-size:13px;">Run code to build interactive 3D memory boxes.</div>`;
+
+      applyDeepAngles();
+      applyDeepTab(tabKey);
+      deepExplainModal.classList.add("open");
+    }
+
+    // Bind Deep Explain buttons & compact toggles
+    document.querySelectorAll(".open-deep-explain-btn").forEach(btn => {
+      btn.addEventListener("click", () => openDeepExplain("all"));
+    });
+    closeDeepExplainBtn.addEventListener("click", () => deepExplainModal.classList.remove("open"));
+    deepExplainModal.addEventListener("click", (e) => { if (e.target === deepExplainModal) deepExplainModal.classList.remove("open"); });
+    deepTabs.querySelectorAll(".deep-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyDeepTab(btn.dataset.deepTab));
+    });
+    deepRxRange.addEventListener("input", () => { deepRx = Number(deepRxRange.value); applyDeepAngles(); });
+    deepRyRange.addEventListener("input", () => { deepRy = Number(deepRyRange.value); applyDeepAngles(); });
+    deepReset3DBtn.addEventListener("click", () => { deepRx = 28; deepRy = -22; applyDeepAngles(); });
+    let deepDragging = false, dsx = 0, dsy = 0, baseDRx = 28, baseDRy = -22;
+    deep3DStage.addEventListener("mousedown", (e) => {
+      deepDragging = true; dsx = e.clientX; dsy = e.clientY; baseDRx = deepRx; baseDRy = deepRy;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!deepDragging) return;
+      deepRy = Math.max(-65, Math.min(65, baseDRy + (e.clientX - dsx) * 0.4));
+      deepRx = Math.max(-10, Math.min(62, baseDRx - (e.clientY - dsy) * 0.35));
+      applyDeepAngles();
+    });
+    window.addEventListener("mouseup", () => { deepDragging = false; });
+
+    toggleOutputFlowBtn.addEventListener("click", () => {
+      const open = outputSummaryList.style.display === "flex";
+      outputSummaryList.style.display = open ? "none" : "flex";
+      toggleOutputFlowBtn.textContent = open ? "Show Steps" : "Hide Steps";
+    });
+    toggleMemExplainBtn.addEventListener("click", () => {
+      const open = memoryExplainList.style.display === "flex" || memoryExplainList.style.display === "block";
+      memoryExplainList.style.display = open ? "none" : "flex";
+      toggleMemExplainBtn.textContent = open ? "Show Details" : "Hide Details";
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        dimChoiceModal.classList.remove("open");
+        deepExplainModal.classList.remove("open");
+        snippetsModal.classList.remove("open");
+      }
+    });
 
     // Code Snippets modal events
     snippetsBtn.addEventListener("click", () => {
