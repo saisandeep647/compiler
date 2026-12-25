@@ -1882,7 +1882,7 @@
         </select>
 
         <button id="snippetsBtn" class="btn btn-snippets" type="button">Code Snippets</button>
-        <button id="webSearchBtn" class="btn btn-websearch" type="button">Web Search</button>
+        <button id="webSearchBtn" class="btn btn-websearch" type="button">AI Search &amp; Explain</button>
         <button id="voiceBtn" class="btn btn-voice" type="button">Live Voice</button>
         <button id="runBtn" class="btn btn-run" type="button">▶ Run</button>
         <button id="clearBtn" class="btn" type="button">Clear</button>
@@ -2022,7 +2022,10 @@
           <div id="panel-explain" class="tab-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
               <div id="solveSummaryCard" class="summary-hero" style="flex:1; min-width:240px;"></div>
-              <button class="btn btn-deep open-deep-explain-btn" type="button" style="padding:9px 14px; font-size:12.5px;">Open Deep Explain &amp; 3D Boxes</button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button id="askSimpleExplainBtn" class="btn btn-websearch" type="button" style="padding:9px 14px; font-size:12.5px;">Explain Simply (AI)</button>
+                <button class="btn btn-deep open-deep-explain-btn" type="button" style="padding:9px 14px; font-size:12.5px;">Open Deep Explain &amp; 3D Boxes</button>
+              </div>
             </div>
 
             <div>
@@ -2158,23 +2161,29 @@
   <div id="webSearchModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="webSearchModalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="webSearchModalTitle">Web Search &amp; Docs (Google Search Grounding)</h2>
+        <h2 id="webSearchModalTitle">AI Search &amp; Simple Explainer (Google Search)</h2>
         <button id="closeWebSearchBtn" class="btn" type="button">Close</button>
       </div>
       <div class="modal-body">
         <div class="snippet-search-row">
-          <input id="webSearchInput" class="snippet-search-input" type="text" placeholder="Ask about latest APIs, language specs, error fixes, or current best practices..." />
-          <button id="webSearchRunBtn" class="btn btn-websearch" type="button">Search Web</button>
+          <input id="webSearchInput" class="snippet-search-input" type="text" placeholder="Ask anything about coding or your code — explained simply..." />
+          <select id="webSearchStyleSelect" class="lang-select" style="padding:8px 10px; font-size:12px;" aria-label="Explanation style">
+            <option value="simple" selected>Simple (Easy)</option>
+            <option value="step-by-step">Step-by-Step</option>
+            <option value="detailed">Detailed</option>
+          </select>
+          <button id="webSearchRunBtn" class="btn btn-websearch" type="button">Search &amp; Explain</button>
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
           <label class="context-toggle">
             <input id="webSearchIncludeCode" type="checkbox" checked />
-            Include active editor code as context
+            Include active editor code
           </label>
           <div class="ground-chips">
-            <button type="button" class="btn ground-chip" data-q="What are the latest ECMAScript JavaScript features?">Latest JS</button>
-            <button type="button" class="btn ground-chip" data-q="What are the newest Python features and best practices?">Python News</button>
-            <button type="button" class="btn ground-chip" data-q="Review my current editor code and suggest up-to-date improvements.">Improve My Code</button>
+            <button type="button" class="btn ground-chip" data-style="simple" data-q="Explain my current code in very simple words with an everyday example.">Explain My Code Simply</button>
+            <button type="button" class="btn ground-chip" data-style="step-by-step" data-q="Walk through my current code step by step and show what happens at each step.">Step-by-Step Walkthrough</button>
+            <button type="button" class="btn ground-chip" data-style="simple" data-q="What are the latest ECMAScript JavaScript features explained simply?">Latest JS (Easy)</button>
+            <button type="button" class="btn ground-chip" data-style="detailed" data-q="Review my current editor code and suggest up-to-date improvements.">Improve My Code</button>
           </div>
         </div>
         <div id="webSearchMeta" style="font-size:11.5px; color:#475569; font-weight:600;"></div>
@@ -2745,8 +2754,10 @@ print(f"FACT({n})={fact}")`
     const webSearchModal = document.getElementById("webSearchModal");
     const closeWebSearchBtn = document.getElementById("closeWebSearchBtn");
     const webSearchInput = document.getElementById("webSearchInput");
+    const webSearchStyleSelect = document.getElementById("webSearchStyleSelect");
     const webSearchRunBtn = document.getElementById("webSearchRunBtn");
     const webSearchIncludeCode = document.getElementById("webSearchIncludeCode");
+    const askSimpleExplainBtn = document.getElementById("askSimpleExplainBtn");
     const webSearchMeta = document.getElementById("webSearchMeta");
     const webSearchError = document.getElementById("webSearchError");
     const webSearchAnswer = document.getElementById("webSearchAnswer");
@@ -5287,29 +5298,38 @@ print(f"FACT({n})={fact}")`
       const safe = escapeHtml(String(raw || ""));
       // Fenced code blocks
       let html = safe.replace(/```([\w+-]*)\n([\s\S]*?)```/g, (_m, _lang, code) => `<pre><code>${code}</code></pre>`);
-      // Inline code
-      html = html.replace(/`([^`\n]+)`/g, "<code>$1</code>");
-      // Bold
-      html = html.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
-      // Line breaks preserving pre blocks
       const parts = html.split(/(<pre><code>[\s\S]*?<\/code><\/pre>)/g);
       return parts.map(part => {
         if (part.startsWith("<pre><code>")) return part;
-        return part.replace(/\n/g, "<br>");
+        let out = part;
+        // Inline code
+        out = out.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+        // Bold
+        out = out.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+        // Headings
+        out = out.replace(/^#{1,3}\s+(.+)$/gm, '<div style="font-weight:800; color:#1e293b; margin:10px 0 4px;">$1</div>');
+        // Bullet points
+        out = out.replace(/^\s*[-*]\s+(.+)$/gm, '<div style="padding-left:14px; margin:2px 0;">• $1</div>');
+        // Line breaks (avoid extra <br> right after block divs)
+        out = out.replace(/\n/g, "<br>");
+        out = out.replace(/(<\/div>)<br>/g, "$1");
+        return out;
       }).join("");
     }
 
     async function runWebSearchGrounding() {
       const query = webSearchInput.value.trim();
+      const explainStyle = webSearchStyleSelect ? webSearchStyleSelect.value : "simple";
       webSearchError.classList.remove("show");
       if (!query) {
-        webSearchError.textContent = "Enter a question or topic to search with Google Search.";
+        webSearchError.textContent = "Enter a question or topic to search and explain.";
         webSearchError.classList.add("show");
         return;
       }
+      const styleLabel = explainStyle === "simple" ? "Simple" : (explainStyle === "step-by-step" ? "Step-by-Step" : "Detailed");
       webSearchRunBtn.disabled = true;
-      webSearchRunBtn.textContent = "Searching...";
-      webSearchMeta.textContent = "Querying live Google Search results with gemini-helium...";
+      webSearchRunBtn.textContent = "Explaining...";
+      webSearchMeta.textContent = `Searching with Google Search & preparing a ${styleLabel} explanation (${"gemini-helium"})...`;
       webSearchAnswer.style.display = "none";
       webSearchSourcesWrap.style.display = "none";
       try {
@@ -5318,6 +5338,7 @@ print(f"FACT({n})={fact}")`
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             query,
+            explainStyle,
             includeCode: webSearchIncludeCode.checked,
             language: languageSelect.value,
             code: codeEditor.value
@@ -5335,14 +5356,14 @@ print(f"FACT({n})={fact}")`
             .join("");
           webSearchSourcesWrap.style.display = webSearchSources.innerHTML ? "block" : "none";
         }
-        webSearchMeta.textContent = `Grounded with Google Search via ${data.model} (${sources.length} source${sources.length === 1 ? "" : "s"}).`;
+        webSearchMeta.textContent = `${styleLabel} explanation grounded with Google Search via ${data.model} (${sources.length} source${sources.length === 1 ? "" : "s"}).`;
       } catch (err) {
         webSearchMeta.textContent = "";
-        webSearchError.textContent = `Web search error: ${err.message}`;
+        webSearchError.textContent = `Search & explain error: ${err.message}`;
         webSearchError.classList.add("show");
       } finally {
         webSearchRunBtn.disabled = false;
-        webSearchRunBtn.textContent = "Search Web";
+        webSearchRunBtn.textContent = "Search & Explain";
       }
     }
 
@@ -5969,12 +5990,24 @@ print(f"FACT({n})={fact}")`
       webSearchModal.classList.add("open");
       webSearchInput.focus();
     });
+    if (askSimpleExplainBtn) {
+      askSimpleExplainBtn.addEventListener("click", () => {
+        webSearchStyleSelect.value = "simple";
+        webSearchIncludeCode.checked = true;
+        webSearchInput.value = "Explain my current code in very simple words with an everyday example.";
+        webSearchModal.classList.add("open");
+        runWebSearchGrounding();
+      });
+    }
     closeWebSearchBtn.addEventListener("click", () => webSearchModal.classList.remove("open"));
     webSearchModal.addEventListener("click", (e) => { if (e.target === webSearchModal) webSearchModal.classList.remove("open"); });
     webSearchRunBtn.addEventListener("click", runWebSearchGrounding);
     webSearchInput.addEventListener("keydown", (e) => { if (e.key === "Enter") runWebSearchGrounding(); });
     document.querySelectorAll(".ground-chip").forEach(btn => {
       btn.addEventListener("click", () => {
+        if (btn.dataset.style && webSearchStyleSelect) {
+          webSearchStyleSelect.value = btn.dataset.style;
+        }
         webSearchInput.value = btn.dataset.q || "";
         runWebSearchGrounding();
       });

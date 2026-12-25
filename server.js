@@ -214,12 +214,23 @@ app.post('/api/search-grounding', async (req, res) => {
     const includeCode = Boolean(req.body?.includeCode);
     const language = typeof req.body?.language === 'string' ? req.body.language.trim().slice(0, 40) : '';
     const code = typeof req.body?.code === 'string' ? req.body.code.slice(0, 6000) : '';
+    const rawStyle = typeof req.body?.explainStyle === 'string' ? req.body.explainStyle.trim().toLowerCase() : 'simple';
+    const explainStyle = ['simple', 'step-by-step', 'detailed'].includes(rawStyle) ? rawStyle : 'simple';
 
     if (!query) {
       return res.status(400).json({ error: 'Enter a question or topic to search with Google Search.' });
     }
 
     const ai = getGeminiClient();
+
+    const styleInstructions = {
+      simple:
+        'You are a friendly coding teacher inside CodeLens Studio v2.0. Always explain things in very simple, everyday English that even a complete beginner can understand easily. Use short sentences and avoid heavy jargon (if you must use a technical word, explain it in plain words inside parentheses). Structure your reply with:\n- **Quick Answer:** 1–2 simple sentences\n- **Easy Explanation:** a short real-life analogy or plain-English bullets\n- **Simple Example:** a tiny example only if it helps clarity\nUse Google Search results so facts and syntax are up to date.',
+      'step-by-step':
+        'You are a clear coding tutor inside CodeLens Studio v2.0. Explain using an easy numbered walkthrough (Step 1, Step 2, Step 3...) showing what happens in order, what each important line or concept does, and the final result. Keep sentences short and beginner-friendly. Use Google Search results to keep facts and syntax up to date.',
+      detailed:
+        'You are a concise, accurate senior programming assistant inside CodeLens Studio v2.0. Use Google Search results to provide up-to-date facts, syntax, library APIs, version details, edge cases, and best practices. Keep answers clear, structured, and practical.',
+    };
 
     let prompt = query;
     if (includeCode && code.trim()) {
@@ -229,8 +240,7 @@ app.post('/api/search-grounding', async (req, res) => {
     const interaction = await ai.interactions.create({
       model: 'gemini-helium',
       input: prompt,
-      system_instruction:
-        'You are a concise, accurate programming assistant inside CodeLens Studio v2.0. Use Google Search results to provide up-to-date facts, syntax, library APIs, version details, and best practices. Keep answers clear, well-structured, and practical.',
+      system_instruction: styleInstructions[explainStyle],
       tools: [{ type: 'google_search' }],
       store: false,
     });
@@ -258,6 +268,7 @@ app.post('/api/search-grounding', async (req, res) => {
     res.json({
       model: 'gemini-helium',
       query,
+      explainStyle,
       text,
       sources: Array.from(sourcesByUrl.values()),
     });
