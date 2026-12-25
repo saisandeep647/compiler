@@ -1,28 +1,77 @@
 import express from 'express';
+import http from 'http';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { GoogleGenAI } from '@google/genai';
+import { WebSocketServer } from 'ws';
+import { GoogleGenAI, Modality } from '@google/genai';
 import { SNIPPETS } from './snippets.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+const server = http.createServer(app);
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: '20mb' }));
 
-function getGeminiClient() {
-  if (!process.env.GEMINI_API_KEY) {
+// Cached module-scope Gemini clients (default v1 for Interactions/Embeddings, v1beta for Live API)
+let cachedAi = null;
+let cachedAiKey = null;
+let cachedLiveAi = null;
+let cachedLiveAiKey = null;
+
+function requireApiKey() {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
     const err = new Error('GEMINI_API_KEY is not configured in the server environment.');
     err.status = 500;
     throw err;
   }
-  return new GoogleGenAI({
-    apiKey: process.env.GEMINI_API_KEY,
-    httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
-  });
+  return apiKey;
+}
+
+function getGeminiClient() {
+  const apiKey = requireApiKey();
+  if (!cachedAi || cachedAiKey !== apiKey) {
+    cachedAi = new GoogleGenAI({
+      apiKey,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    });
+    cachedAiKey = apiKey;
+  }
+  return cachedAi;
+}
+
+function getLiveGeminiClient() {
+  const apiKey = requireApiKey();
+  if (!cachedLiveAi || cachedLiveAiKey !== apiKey) {
+    // Live API (BidiGenerateContent) requires v1beta on @google/genai >= 3.0.0
+    cachedLiveAi = new GoogleGenAI({
+      apiKey,
+      apiVersion: 'v1beta',
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    });
+    cachedLiveAiKey = apiKey;
+  }
+  return cachedLiveAi;
+}
+
+function normalizeImageMime(mime) {
+  const m = String(mime || '').trim().toLowerCase();
+  if (m === 'image/jpg') return 'image/jpeg';
+  if (/^image\/(png|jpeg|webp|gif)$/.test(m)) return m;
+  return null;
+}
+
+function normalizeAudioMime(mime) {
+  const m = String(mime || '').trim().toLowerCase().split(';')[0].trim();
+  if (m === 'audio/mp3') return 'audio/mpeg';
+  if (m === 'audio/x-wav' || m === 'audio/wave') return 'audio/wav';
+  if (m === 'audio/m4a' || m === 'audio/x-m4a') return 'audio/mp4';
+  if (/^audio\/(mpeg|wav|ogg|webm|mp4|aac|flac)$/.test(m)) return m;
+  return null;
 }
 
 function cosineSimilarity(a, b) {
@@ -81,32 +130,50 @@ app.get('/api/snippets', (_req, res) => {
   res.json({ snippets: SNIPPETS });
 });
 
+// 1. Smart Search & Match (gemini-embedding-2: text, image, and audio cosine similarity)
 app.post('/api/snippets/search', async (req, res) => {
   try {
     const query = typeof req.body?.query === 'string' ? req.body.query.trim() : '';
     const imageBase64 = typeof req.body?.imageBase64 === 'string' ? req.body.imageBase64.trim() : '';
-    const imageMimeType = typeof req.body?.imageMimeType === 'string' ? req.body.imageMimeType.trim() : 'image/png';
+    const imageMimeRaw = typeof req.body?.imageMimeType === 'string' ? req.body.imageMimeType.trim() : 'image/png';
+    const audioBase64 = typeof req.body?.audioBase64 === 'string' ? req.body.audioBase64.trim() : '';
+    const audioMimeRaw = typeof req.body?.audioMimeType === 'string' ? req.body.audioMimeType.trim() : 'audio/webm';
 
-    if (!query && !imageBase64) {
-      return res.status(400).json({ error: 'Provide a search query or an image to match snippets.' });
+    if (!query && !imageBase64 && !audioBase64) {
+      return res.status(400).json({ error: 'Provide a search query, an image, or an audio clip to match snippets.' });
     }
-
-    const ai = getGeminiClient();
-    const snippetVectors = await ensureSnippetEmbeddings(ai);
 
     const queryContents = [];
     if (query) queryContents.push(query);
+
     if (imageBase64) {
-      if (!/^image\/(png|jpeg|jpg|webp|gif)$/i.test(imageMimeType)) {
-        return res.status(400).json({ error: 'Unsupported image MIME type.' });
+      const normalizedImageMime = normalizeImageMime(imageMimeRaw);
+      if (!normalizedImageMime) {
+        return res.status(400).json({ error: 'Unsupported image MIME type. Use PNG, JPEG, WebP, or GIF.' });
       }
       queryContents.push({
         inlineData: {
           data: imageBase64,
-          mimeType: imageMimeType,
+          mimeType: normalizedImageMime,
         },
       });
     }
+
+    if (audioBase64) {
+      const normalizedAudioMime = normalizeAudioMime(audioMimeRaw);
+      if (!normalizedAudioMime) {
+        return res.status(400).json({ error: 'Unsupported audio MIME type. Use MP3, WAV, OGG, WebM, M4A, AAC, or FLAC.' });
+      }
+      queryContents.push({
+        inlineData: {
+          data: audioBase64,
+          mimeType: normalizedAudioMime,
+        },
+      });
+    }
+
+    const ai = getGeminiClient();
+    const snippetVectors = await ensureSnippetEmbeddings(ai);
 
     const qRes = await ai.models.embedContent({
       model: 'gemini-embedding-2',
@@ -126,6 +193,11 @@ app.post('/api/snippets/search', async (req, res) => {
     res.json({
       model: 'gemini-embedding-2',
       query,
+      modalities: [
+        query ? 'text' : null,
+        imageBase64 ? 'image' : null,
+        audioBase64 ? 'audio' : null,
+      ].filter(Boolean),
       results: ranked,
     });
   } catch (err) {
@@ -135,6 +207,224 @@ app.post('/api/snippets/search', async (req, res) => {
   }
 });
 
+// 2. Google Search Grounding (gemini-helium + google_search via Interactions API)
+app.post('/api/search-grounding', async (req, res) => {
+  try {
+    const query = typeof req.body?.query === 'string' ? req.body.query.trim() : '';
+    const includeCode = Boolean(req.body?.includeCode);
+    const language = typeof req.body?.language === 'string' ? req.body.language.trim().slice(0, 40) : '';
+    const code = typeof req.body?.code === 'string' ? req.body.code.slice(0, 6000) : '';
+
+    if (!query) {
+      return res.status(400).json({ error: 'Enter a question or topic to search with Google Search.' });
+    }
+
+    const ai = getGeminiClient();
+
+    let prompt = query;
+    if (includeCode && code.trim()) {
+      prompt = `User question: ${query}\n\nActive editor language: ${language || 'unknown'}\nActive editor code:\n\`\`\`${language}\n${code}\n\`\`\``;
+    }
+
+    const interaction = await ai.interactions.create({
+      model: 'gemini-helium',
+      input: prompt,
+      system_instruction:
+        'You are a concise, accurate programming assistant inside CodeLens Studio v2.0. Use Google Search results to provide up-to-date facts, syntax, library APIs, version details, and best practices. Keep answers clear, well-structured, and practical.',
+      tools: [{ type: 'google_search' }],
+      store: false,
+    });
+
+    const text = interaction.output_text ?? '';
+    const sourcesByUrl = new Map();
+
+    for (const step of interaction.steps ?? []) {
+      if (step.type === 'model_output') {
+        for (const block of step.content ?? []) {
+          if (block.type === 'text') {
+            for (const ann of block.annotations ?? []) {
+              if (ann.type === 'url_citation' && ann.url && !sourcesByUrl.has(ann.url)) {
+                sourcesByUrl.set(ann.url, {
+                  url: ann.url,
+                  title: ann.title || ann.url,
+                });
+              }
+            }
+          }
+        }
+      }
+    }
+
+    res.json({
+      model: 'gemini-helium',
+      query,
+      text,
+      sources: Array.from(sourcesByUrl.values()),
+    });
+  } catch (err) {
+    const status = err?.status || err?.statusCode || 500;
+    const message = err?.message || 'Google Search grounding request failed.';
+    res.status(status >= 400 && status < 600 ? status : 500).json({ error: message });
+  }
+});
+
+// 3. Live Voice Conversations (gemini-4-live via WebSocket bridge on /ws/live)
+const ALLOWED_VOICES = new Set(['Zephyr', 'Puck', 'Charon', 'Kore', 'Fenrir', 'Aoede', 'Leda', 'Orus']);
+
+const wss = new WebSocketServer({ server, path: '/ws/live' });
+
+wss.on('connection', (clientWs) => {
+  let session = null;
+  let connecting = false;
+  let closed = false;
+
+  const safeSend = (payload) => {
+    if (clientWs.readyState === 1) {
+      clientWs.send(JSON.stringify(payload));
+    }
+  };
+
+  const closeSession = () => {
+    if (session) {
+      try {
+        session.close();
+      } catch (_err) {
+        // Ignore close errors
+      }
+      session = null;
+    }
+  };
+
+  clientWs.on('message', async (raw) => {
+    let msg;
+    try {
+      msg = JSON.parse(raw.toString());
+    } catch (_err) {
+      safeSend({ type: 'error', error: 'Invalid JSON payload.' });
+      return;
+    }
+
+    if (msg.type === 'start') {
+      if (session || connecting) return;
+      connecting = true;
+      try {
+        const liveAi = getLiveGeminiClient();
+        const requestedVoice = typeof msg.voiceName === 'string' ? msg.voiceName.trim() : 'Zephyr';
+        const voiceName = ALLOWED_VOICES.has(requestedVoice) ? requestedVoice : 'Zephyr';
+        const language = typeof msg.language === 'string' ? msg.language.trim().slice(0, 40) : '';
+        const code = msg.includeCode && typeof msg.code === 'string' ? msg.code.slice(0, 5000) : '';
+
+        let systemInstruction =
+          'You are a friendly, sharp real-time voice coding tutor inside CodeLens Studio v2.0. Help the user understand algorithms, 1D/2D/3D arrays, memory tracing, debugging, and code behavior. Keep spoken replies natural, concise, and clear.';
+        if (code.trim()) {
+          systemInstruction += `\n\nThe user currently has this ${language || 'code'} open in the editor:\n${code}`;
+        }
+
+        const liveSession = await liveAi.live.connect({
+          model: 'gemini-4-live',
+          config: {
+            responseModalities: [Modality.AUDIO],
+            speechConfig: {
+              voiceConfig: { prebuiltVoiceConfig: { voiceName } },
+            },
+            inputAudioTranscription: {},
+            outputAudioTranscription: {},
+            systemInstruction,
+          },
+          callbacks: {
+            onmessage: (message) => {
+              const content = message.serverContent;
+              if (content?.inputTranscription?.text) {
+                safeSend({ inputTranscript: content.inputTranscription.text });
+              }
+              if (content?.outputTranscription?.text) {
+                safeSend({ outputTranscript: content.outputTranscription.text });
+              }
+              for (const part of content?.modelTurn?.parts ?? []) {
+                if (part.inlineData?.data) {
+                  safeSend({ audio: part.inlineData.data });
+                }
+              }
+              if (content?.interrupted) {
+                safeSend({ interrupted: true });
+              }
+              if (content?.turnComplete) {
+                safeSend({ turnComplete: true });
+              }
+            },
+            onerror: (err) => {
+              safeSend({ type: 'error', error: err?.message || 'Live API session error.' });
+            },
+            onclose: () => {
+              session = null;
+              if (!closed) {
+                safeSend({ type: 'closed' });
+              }
+            },
+          },
+        });
+
+        if (closed) {
+          try {
+            liveSession.close();
+          } catch (_err) {
+            // ignore
+          }
+          return;
+        }
+
+        session = liveSession;
+        connecting = false;
+        safeSend({ type: 'ready', model: 'gemini-4-live', voiceName });
+      } catch (err) {
+        connecting = false;
+        safeSend({
+          type: 'error',
+          error: err?.message || 'Could not start Live Voice session.',
+        });
+      }
+      return;
+    }
+
+    if (msg.type === 'stop') {
+      closeSession();
+      safeSend({ type: 'closed' });
+      return;
+    }
+
+    if (typeof msg.audio === 'string' && msg.audio && session) {
+      try {
+        session.sendRealtimeInput({
+          audio: { data: msg.audio, mimeType: 'audio/pcm;rate=16000' },
+        });
+      } catch (err) {
+        safeSend({ type: 'error', error: err?.message || 'Failed to stream audio input.' });
+      }
+      return;
+    }
+
+    if (typeof msg.text === 'string' && msg.text.trim() && session) {
+      try {
+        session.sendRealtimeInput({ text: msg.text.trim() });
+      } catch (err) {
+        safeSend({ type: 'error', error: err?.message || 'Failed to send text message.' });
+      }
+    }
+  });
+
+  clientWs.on('close', () => {
+    closed = true;
+    closeSession();
+  });
+
+  clientWs.on('error', () => {
+    closed = true;
+    closeSession();
+  });
+});
+
+app.use(express.static(path.join(__dirname, 'public')));
+
 app.get(['/', '/index.html'], (_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
@@ -143,10 +433,14 @@ app.get('/compilerv2.o.html', (_req, res) => {
   res.sendFile(path.join(__dirname, 'compilerv2.o.html'));
 });
 
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'API endpoint not found.' });
+});
+
 app.use((_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.listen(PORT, HOST, () => {
+server.listen(PORT, HOST, () => {
   console.log(`Server listening on http://${HOST}:${PORT}`);
 });

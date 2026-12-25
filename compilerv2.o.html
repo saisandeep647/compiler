@@ -1314,6 +1314,197 @@
     }
     .btn-snippets:hover { background: #ede9fe; border-color: #8b5cf6; }
 
+    .btn-websearch {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+    .btn-websearch:hover { background: #dbeafe; border-color: #3b82f6; }
+
+    .btn-voice {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #047857;
+    }
+    .btn-voice:hover { background: #d1fae5; border-color: #10b981; }
+    .btn-voice.is-live {
+      background: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
+    }
+
+    .attach-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .image-chip button {
+      border: none;
+      background: transparent;
+      color: #1d4ed8;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .ground-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ground-answer {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #0f172a;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .ground-answer pre {
+      background: #0d1117;
+      color: #e6edf3;
+      padding: 10px 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      margin: 8px 0;
+    }
+    .ground-answer code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .ground-answer pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .ground-sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .ground-source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ground-source-link:hover { background: #dbeafe; border-color: #60a5fa; }
+
+    .context-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .voice-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    .voice-status-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .voice-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #64748b;
+      flex-shrink: 0;
+    }
+    .voice-dot.connecting { background: #f59e0b; animation: voicePulse 1s infinite; }
+    .voice-dot.listening { background: #10b981; animation: voicePulse 1.2s infinite; }
+    .voice-dot.speaking { background: #6366f1; animation: voicePulse 0.7s infinite; }
+    .voice-dot.error { background: #ef4444; }
+    @keyframes voicePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    .voice-transcript {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 200px;
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .voice-msg {
+      padding: 8px 11px;
+      border-radius: 9px;
+      max-width: 88%;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .voice-msg.user {
+      align-self: flex-end;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+    }
+    .voice-msg.model {
+      align-self: flex-start;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      color: #3b0764;
+    }
+    .voice-msg-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      opacity: 0.7;
+      margin-bottom: 2px;
+    }
+
     .btn-deep {
       background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
       color: #fff;
@@ -1691,6 +1882,8 @@
         </select>
 
         <button id="snippetsBtn" class="btn btn-snippets" type="button">Code Snippets</button>
+        <button id="webSearchBtn" class="btn btn-websearch" type="button">Web Search</button>
+        <button id="voiceBtn" class="btn btn-voice" type="button">Live Voice</button>
         <button id="runBtn" class="btn btn-run" type="button">▶ Run</button>
         <button id="clearBtn" class="btn" type="button">Clear</button>
         <button id="fullscreenBtn" class="btn" type="button">⛶ Full Screen</button>
@@ -1947,14 +2140,95 @@
           <input id="snippetSearchInput" class="snippet-search-input" type="text" placeholder="Search by meaning, e.g. 'sort numbers', 'recursive factorial', 'fetch API', '3D cube'..." />
           <label class="btn" for="snippetImageInput" title="Upload an image/diagram to match snippets">Attach Image</label>
           <input id="snippetImageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none;" />
+          <label class="btn" for="snippetAudioInput" title="Upload an audio clip to match snippets semantically">Attach Audio</label>
+          <input id="snippetAudioInput" type="file" accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/webm,audio/mp4,audio/m4a,audio/aac,audio/flac" style="display:none;" />
           <button id="snippetSemanticBtn" class="btn btn-run" type="button">Smart Match</button>
           <button id="snippetResetBtn" class="btn" type="button">Reset</button>
         </div>
-        <div id="snippetImagePreview" style="display:none;"></div>
+        <div id="snippetAttachPreview" class="attach-chips" style="display:none;"></div>
         <div id="snippetSearchMeta" style="font-size:11.5px; color:#475569; font-weight:600;"></div>
         <div id="snippetErrorBox" class="snippet-error"></div>
         <div id="snippetCats" class="snippet-cats"></div>
         <div id="snippetList" class="snippet-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOOGLE SEARCH GROUNDING MODAL (gemini-helium) -->
+  <div id="webSearchModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="webSearchModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="webSearchModalTitle">Web Search &amp; Docs (Google Search Grounding)</h2>
+        <button id="closeWebSearchBtn" class="btn" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="snippet-search-row">
+          <input id="webSearchInput" class="snippet-search-input" type="text" placeholder="Ask about latest APIs, language specs, error fixes, or current best practices..." />
+          <button id="webSearchRunBtn" class="btn btn-websearch" type="button">Search Web</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <label class="context-toggle">
+            <input id="webSearchIncludeCode" type="checkbox" checked />
+            Include active editor code as context
+          </label>
+          <div class="ground-chips">
+            <button type="button" class="btn ground-chip" data-q="What are the latest ECMAScript JavaScript features?">Latest JS</button>
+            <button type="button" class="btn ground-chip" data-q="What are the newest Python features and best practices?">Python News</button>
+            <button type="button" class="btn ground-chip" data-q="Review my current editor code and suggest up-to-date improvements.">Improve My Code</button>
+          </div>
+        </div>
+        <div id="webSearchMeta" style="font-size:11.5px; color:#475569; font-weight:600;"></div>
+        <div id="webSearchError" class="snippet-error"></div>
+        <div id="webSearchAnswer" class="ground-answer" style="display:none;"></div>
+        <div id="webSearchSourcesWrap" style="display:none;">
+          <div style="font-size:11.5px; font-weight:800; color:#334155; margin-bottom:6px;">Sources</div>
+          <div id="webSearchSources" class="ground-sources"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE VOICE CONVERSATION MODAL (gemini-4-live) -->
+  <div id="voiceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="voiceModalTitle">
+    <div class="modal-card narrow" style="max-width:680px;">
+      <div class="modal-header">
+        <h2 id="voiceModalTitle">Live Voice Coding Tutor</h2>
+        <button id="closeVoiceBtn" class="btn" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="voice-controls-row">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label for="voiceSelect" style="font-size:12px; font-weight:700; color:#334155;">Voice:</label>
+            <select id="voiceSelect" class="lang-select" style="padding:5px 8px; font-size:12px;">
+              <option value="Zephyr" selected>Zephyr</option>
+              <option value="Puck">Puck</option>
+              <option value="Charon">Charon</option>
+              <option value="Kore">Kore</option>
+              <option value="Fenrir">Fenrir</option>
+              <option value="Aoede">Aoede</option>
+            </select>
+            <label class="context-toggle">
+              <input id="voiceIncludeCode" type="checkbox" checked />
+              Share editor code
+            </label>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button id="voiceToggleBtn" class="btn btn-voice" type="button">Start Conversation</button>
+            <button id="voiceClearBtn" class="btn" type="button">Clear Log</button>
+          </div>
+        </div>
+        <div class="voice-status-bar">
+          <span id="voiceStatusDot" class="voice-dot"></span>
+          <span id="voiceStatusText">Idle — click Start Conversation to talk in real time.</span>
+        </div>
+        <div id="voiceError" class="snippet-error"></div>
+        <div id="voiceTranscript" class="voice-transcript">
+          <div style="color:#64748b; font-size:12.5px;">Speak naturally about your code, algorithms, or 2D/3D memory traces once connected.</div>
+        </div>
+        <div class="snippet-search-row">
+          <input id="voiceTextInput" class="snippet-search-input" type="text" placeholder="Or type a message while the live voice session is active..." />
+          <button id="voiceSendTextBtn" class="btn btn-run" type="button" disabled>Send</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2458,13 +2732,40 @@ print(f"FACT({n})={fact}")`
     const closeSnippetsBtn = document.getElementById("closeSnippetsBtn");
     const snippetSearchInput = document.getElementById("snippetSearchInput");
     const snippetImageInput = document.getElementById("snippetImageInput");
-    const snippetImagePreview = document.getElementById("snippetImagePreview");
+    const snippetAudioInput = document.getElementById("snippetAudioInput");
+    const snippetAttachPreview = document.getElementById("snippetAttachPreview");
     const snippetSemanticBtn = document.getElementById("snippetSemanticBtn");
     const snippetResetBtn = document.getElementById("snippetResetBtn");
     const snippetSearchMeta = document.getElementById("snippetSearchMeta");
     const snippetErrorBox = document.getElementById("snippetErrorBox");
     const snippetCats = document.getElementById("snippetCats");
     const snippetList = document.getElementById("snippetList");
+
+    const webSearchBtn = document.getElementById("webSearchBtn");
+    const webSearchModal = document.getElementById("webSearchModal");
+    const closeWebSearchBtn = document.getElementById("closeWebSearchBtn");
+    const webSearchInput = document.getElementById("webSearchInput");
+    const webSearchRunBtn = document.getElementById("webSearchRunBtn");
+    const webSearchIncludeCode = document.getElementById("webSearchIncludeCode");
+    const webSearchMeta = document.getElementById("webSearchMeta");
+    const webSearchError = document.getElementById("webSearchError");
+    const webSearchAnswer = document.getElementById("webSearchAnswer");
+    const webSearchSourcesWrap = document.getElementById("webSearchSourcesWrap");
+    const webSearchSources = document.getElementById("webSearchSources");
+
+    const voiceBtn = document.getElementById("voiceBtn");
+    const voiceModal = document.getElementById("voiceModal");
+    const closeVoiceBtn = document.getElementById("closeVoiceBtn");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const voiceIncludeCode = document.getElementById("voiceIncludeCode");
+    const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+    const voiceClearBtn = document.getElementById("voiceClearBtn");
+    const voiceStatusDot = document.getElementById("voiceStatusDot");
+    const voiceStatusText = document.getElementById("voiceStatusText");
+    const voiceError = document.getElementById("voiceError");
+    const voiceTranscript = document.getElementById("voiceTranscript");
+    const voiceTextInput = document.getElementById("voiceTextInput");
+    const voiceSendTextBtn = document.getElementById("voiceSendTextBtn");
 
     const solveSummaryCard = document.getElementById("solveSummaryCard");
     const pipelineGrid = document.getElementById("pipelineGrid");
@@ -4826,6 +5127,43 @@ print(f"FACT({n})={fact}")`
     let activeSnippetCat = "All";
     let attachedImageBase64 = "";
     let attachedImageMime = "";
+    let attachedImageName = "";
+    let attachedAudioBase64 = "";
+    let attachedAudioMime = "";
+    let attachedAudioName = "";
+
+    function renderSnippetAttachments() {
+      const chips = [];
+      if (attachedImageBase64) {
+        chips.push(`<span class="image-chip">Image: ${escapeHtml(attachedImageName)} <button type="button" data-clear="image" aria-label="Remove image">×</button></span>`);
+      }
+      if (attachedAudioBase64) {
+        chips.push(`<span class="image-chip">Audio: ${escapeHtml(attachedAudioName)} <button type="button" data-clear="audio" aria-label="Remove audio">×</button></span>`);
+      }
+      if (!chips.length) {
+        snippetAttachPreview.style.display = "none";
+        snippetAttachPreview.innerHTML = "";
+        return;
+      }
+      snippetAttachPreview.style.display = "flex";
+      snippetAttachPreview.innerHTML = chips.join("");
+      snippetAttachPreview.querySelectorAll("button[data-clear]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.clear === "image") {
+            attachedImageBase64 = "";
+            attachedImageMime = "";
+            attachedImageName = "";
+            snippetImageInput.value = "";
+          } else if (btn.dataset.clear === "audio") {
+            attachedAudioBase64 = "";
+            attachedAudioMime = "";
+            attachedAudioName = "";
+            snippetAudioInput.value = "";
+          }
+          renderSnippetAttachments();
+        });
+      });
+    }
 
     async function loadSnippetsCatalog() {
       try {
@@ -4904,8 +5242,8 @@ print(f"FACT({n})={fact}")`
     async function runSemanticSnippetSearch() {
       const query = snippetSearchInput.value.trim();
       snippetErrorBox.classList.remove("show");
-      if (!query && !attachedImageBase64) {
-        snippetErrorBox.textContent = "Enter a search description or attach an image to run Smart Match.";
+      if (!query && !attachedImageBase64 && !attachedAudioBase64) {
+        snippetErrorBox.textContent = "Enter a search description, attach an image, or attach an audio clip to run Smart Match.";
         snippetErrorBox.classList.add("show");
         return;
       }
@@ -4919,7 +5257,9 @@ print(f"FACT({n})={fact}")`
           body: JSON.stringify({
             query,
             imageBase64: attachedImageBase64,
-            imageMimeType: attachedImageMime
+            imageMimeType: attachedImageMime,
+            audioBase64: attachedAudioBase64,
+            audioMimeType: attachedAudioMime
           })
         });
         const data = await resp.json();
@@ -4928,7 +5268,8 @@ print(f"FACT({n})={fact}")`
         activeSnippetCat = "All";
         renderSnippetCats();
         renderSnippetCards(true);
-        snippetSearchMeta.textContent = `Ranked ${displayedSnippets.length} snippets by cosine similarity via ${data.model}.`;
+        const mods = Array.isArray(data.modalities) && data.modalities.length ? ` (${data.modalities.join(" + ")})` : "";
+        snippetSearchMeta.textContent = `Ranked ${displayedSnippets.length} snippets by cosine similarity via ${data.model}${mods}.`;
       } catch (err) {
         snippetSearchMeta.textContent = "";
         snippetErrorBox.textContent = `Smart search error: ${err.message}`;
@@ -4937,6 +5278,350 @@ print(f"FACT({n})={fact}")`
         snippetSemanticBtn.disabled = false;
         snippetSemanticBtn.textContent = "Smart Match";
       }
+    }
+
+    // =========================================================================
+    // 11C. GOOGLE SEARCH GROUNDING (gemini-helium + google_search)
+    // =========================================================================
+    function formatGroundedText(raw) {
+      const safe = escapeHtml(String(raw || ""));
+      // Fenced code blocks
+      let html = safe.replace(/```([\w+-]*)\n([\s\S]*?)```/g, (_m, _lang, code) => `<pre><code>${code}</code></pre>`);
+      // Inline code
+      html = html.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+      // Bold
+      html = html.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+      // Line breaks preserving pre blocks
+      const parts = html.split(/(<pre><code>[\s\S]*?<\/code><\/pre>)/g);
+      return parts.map(part => {
+        if (part.startsWith("<pre><code>")) return part;
+        return part.replace(/\n/g, "<br>");
+      }).join("");
+    }
+
+    async function runWebSearchGrounding() {
+      const query = webSearchInput.value.trim();
+      webSearchError.classList.remove("show");
+      if (!query) {
+        webSearchError.textContent = "Enter a question or topic to search with Google Search.";
+        webSearchError.classList.add("show");
+        return;
+      }
+      webSearchRunBtn.disabled = true;
+      webSearchRunBtn.textContent = "Searching...";
+      webSearchMeta.textContent = "Querying live Google Search results with gemini-helium...";
+      webSearchAnswer.style.display = "none";
+      webSearchSourcesWrap.style.display = "none";
+      try {
+        const resp = await fetch("/api/search-grounding", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            query,
+            includeCode: webSearchIncludeCode.checked,
+            language: languageSelect.value,
+            code: codeEditor.value
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+        webSearchAnswer.innerHTML = formatGroundedText(data.text || "No response text returned.");
+        webSearchAnswer.style.display = "block";
+        const sources = Array.isArray(data.sources) ? data.sources : [];
+        if (sources.length) {
+          webSearchSources.innerHTML = sources
+            .filter(s => s && typeof s.url === "string" && /^https?:\/\//i.test(s.url))
+            .map(s => `<a class="ground-source-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title || s.url)}</a>`)
+            .join("");
+          webSearchSourcesWrap.style.display = webSearchSources.innerHTML ? "block" : "none";
+        }
+        webSearchMeta.textContent = `Grounded with Google Search via ${data.model} (${sources.length} source${sources.length === 1 ? "" : "s"}).`;
+      } catch (err) {
+        webSearchMeta.textContent = "";
+        webSearchError.textContent = `Web search error: ${err.message}`;
+        webSearchError.classList.add("show");
+      } finally {
+        webSearchRunBtn.disabled = false;
+        webSearchRunBtn.textContent = "Search Web";
+      }
+    }
+
+    // =========================================================================
+    // 11D. LIVE VOICE CONVERSATION (gemini-4-live via /ws/live)
+    // =========================================================================
+    let liveWs = null;
+    let liveActive = false;
+    let liveInputCtx = null;
+    let liveOutputCtx = null;
+    let liveMicStream = null;
+    let liveSourceNode = null;
+    let liveProcessorNode = null;
+    let liveNextStartTime = 0;
+    const liveActiveSources = new Set();
+    let liveUserMsgEl = null;
+    let liveModelMsgEl = null;
+
+    function setVoiceStatus(mode, text) {
+      voiceStatusDot.className = `voice-dot ${mode === "idle" ? "" : mode}`;
+      voiceStatusText.textContent = text;
+    }
+
+    function appendVoiceTranscript(role, text, streamAppend = false) {
+      const placeholder = voiceTranscript.querySelector("div:not(.voice-msg)");
+      if (placeholder) placeholder.remove();
+
+      let el = role === "user" ? liveUserMsgEl : liveModelMsgEl;
+      if (!streamAppend || !el) {
+        el = document.createElement("div");
+        el.className = `voice-msg ${role}`;
+        const label = document.createElement("span");
+        label.className = "voice-msg-label";
+        label.textContent = role === "user" ? "You" : "CodeLens Live";
+        const body = document.createElement("span");
+        body.className = "voice-msg-body";
+        body.textContent = text;
+        el.appendChild(label);
+        el.appendChild(body);
+        voiceTranscript.appendChild(el);
+        if (role === "user") { liveUserMsgEl = el; liveModelMsgEl = null; }
+        else { liveModelMsgEl = el; liveUserMsgEl = null; }
+      } else {
+        const body = el.querySelector(".voice-msg-body");
+        if (body) body.textContent += text;
+      }
+      voiceTranscript.scrollTop = voiceTranscript.scrollHeight;
+    }
+
+    function floatTo16BitPcmBase64(float32Data, inputSampleRate) {
+      const targetRate = 16000;
+      let samples = float32Data;
+      if (inputSampleRate !== targetRate && inputSampleRate > 0) {
+        const ratio = inputSampleRate / targetRate;
+        const newLength = Math.floor(float32Data.length / ratio);
+        const resampled = new Float32Array(newLength);
+        for (let i = 0; i < newLength; i++) {
+          const idx = Math.min(Math.floor(i * ratio), float32Data.length - 1);
+          resampled[i] = float32Data[idx];
+        }
+        samples = resampled;
+      }
+      const buffer = new ArrayBuffer(samples.length * 2);
+      const view = new DataView(buffer);
+      for (let i = 0; i < samples.length; i++) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+      const bytes = new Uint8Array(buffer);
+      let binary = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function playPcm24kBase64(base64) {
+      if (!liveOutputCtx) return;
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const sampleCount = Math.floor(bytes.byteLength / 2);
+      if (sampleCount <= 0) return;
+      const view = new DataView(bytes.buffer, bytes.byteOffset, sampleCount * 2);
+      const float32 = new Float32Array(sampleCount);
+      for (let i = 0; i < sampleCount; i++) {
+        float32[i] = view.getInt16(i * 2, true) / 0x8000;
+      }
+      const audioBuffer = liveOutputCtx.createBuffer(1, sampleCount, 24000);
+      audioBuffer.getChannelData(0).set(float32);
+      const src = liveOutputCtx.createBufferSource();
+      src.buffer = audioBuffer;
+      src.connect(liveOutputCtx.destination);
+      const startAt = Math.max(liveOutputCtx.currentTime, liveNextStartTime);
+      src.start(startAt);
+      liveNextStartTime = startAt + audioBuffer.duration;
+      liveActiveSources.add(src);
+      setVoiceStatus("speaking", "Speaking — talk anytime to interrupt.");
+      src.onended = () => {
+        liveActiveSources.delete(src);
+        if (liveActive && liveActiveSources.size === 0) {
+          setVoiceStatus("listening", "Listening — speak into your microphone.");
+        }
+      };
+    }
+
+    function stopAllLivePlayback() {
+      for (const src of liveActiveSources) {
+        try { src.stop(); } catch (_e) {}
+      }
+      liveActiveSources.clear();
+      if (liveOutputCtx) liveNextStartTime = liveOutputCtx.currentTime;
+    }
+
+    function stopLiveVoiceSession(reason = "") {
+      liveActive = false;
+      liveUserMsgEl = null;
+      liveModelMsgEl = null;
+      stopAllLivePlayback();
+      if (liveProcessorNode) {
+        try { liveProcessorNode.disconnect(); } catch (_e) {}
+        liveProcessorNode.onaudioprocess = null;
+        liveProcessorNode = null;
+      }
+      if (liveSourceNode) {
+        try { liveSourceNode.disconnect(); } catch (_e) {}
+        liveSourceNode = null;
+      }
+      if (liveMicStream) {
+        liveMicStream.getTracks().forEach(t => t.stop());
+        liveMicStream = null;
+      }
+      if (liveInputCtx) {
+        try { liveInputCtx.close(); } catch (_e) {}
+        liveInputCtx = null;
+      }
+      if (liveOutputCtx) {
+        try { liveOutputCtx.close(); } catch (_e) {}
+        liveOutputCtx = null;
+      }
+      if (liveWs) {
+        const ws = liveWs;
+        liveWs = null;
+        try {
+          if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "stop" }));
+          ws.close();
+        } catch (_e) {}
+      }
+      voiceToggleBtn.textContent = "Start Conversation";
+      voiceToggleBtn.classList.remove("is-live");
+      voiceBtn.classList.remove("is-live");
+      voiceBtn.textContent = "Live Voice";
+      voiceSendTextBtn.disabled = true;
+      setVoiceStatus("idle", reason || "Idle — click Start Conversation to talk in real time.");
+    }
+
+    async function startLiveVoiceSession() {
+      voiceError.classList.remove("show");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        voiceError.textContent = "Microphone access is not available in this browser.";
+        voiceError.classList.add("show");
+        return;
+      }
+      setVoiceStatus("connecting", "Connecting to gemini-4-live and opening microphone...");
+      voiceToggleBtn.disabled = true;
+
+      try {
+        liveMicStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        try {
+          liveInputCtx = new AudioCtx({ sampleRate: 16000 });
+        } catch (_e) {
+          liveInputCtx = new AudioCtx();
+        }
+        try {
+          liveOutputCtx = new AudioCtx({ sampleRate: 24000 });
+        } catch (_e) {
+          liveOutputCtx = new AudioCtx();
+        }
+        liveNextStartTime = liveOutputCtx.currentTime;
+        await liveInputCtx.resume();
+        await liveOutputCtx.resume();
+
+        const proto = location.protocol === "https:" ? "wss:" : "ws:";
+        const ws = new WebSocket(`${proto}//${location.host}/ws/live`);
+        liveWs = ws;
+
+        ws.onopen = () => {
+          ws.send(JSON.stringify({
+            type: "start",
+            voiceName: voiceSelect.value,
+            includeCode: voiceIncludeCode.checked,
+            language: languageSelect.value,
+            code: codeEditor.value
+          }));
+        };
+
+        ws.onmessage = (event) => {
+          let msg;
+          try { msg = JSON.parse(event.data); } catch (_e) { return; }
+          if (msg.type === "ready") {
+            liveActive = true;
+            voiceToggleBtn.disabled = false;
+            voiceToggleBtn.textContent = "Stop Conversation";
+            voiceToggleBtn.classList.add("is-live");
+            voiceBtn.classList.add("is-live");
+            voiceBtn.textContent = "Live ●";
+            voiceSendTextBtn.disabled = false;
+            setVoiceStatus("listening", `Connected (${msg.voiceName}) — listening.`);
+
+            liveSourceNode = liveInputCtx.createMediaStreamSource(liveMicStream);
+            liveProcessorNode = liveInputCtx.createScriptProcessor(4096, 1, 1);
+            const silentGain = liveInputCtx.createGain();
+            silentGain.gain.value = 0;
+            liveProcessorNode.onaudioprocess = (e) => {
+              if (!liveActive || !liveWs || liveWs.readyState !== WebSocket.OPEN) return;
+              const pcmBase64 = floatTo16BitPcmBase64(e.inputBuffer.getChannelData(0), liveInputCtx.sampleRate);
+              liveWs.send(JSON.stringify({ audio: pcmBase64 }));
+            };
+            liveSourceNode.connect(liveProcessorNode);
+            liveProcessorNode.connect(silentGain);
+            silentGain.connect(liveInputCtx.destination);
+          } else if (msg.audio) {
+            playPcm24kBase64(msg.audio);
+          } else if (msg.inputTranscript) {
+            appendVoiceTranscript("user", msg.inputTranscript, true);
+          } else if (msg.outputTranscript) {
+            appendVoiceTranscript("model", msg.outputTranscript, true);
+          } else if (msg.interrupted) {
+            stopAllLivePlayback();
+            liveModelMsgEl = null;
+            setVoiceStatus("listening", "Interrupted — listening.");
+          } else if (msg.turnComplete) {
+            liveUserMsgEl = null;
+            liveModelMsgEl = null;
+          } else if (msg.type === "error") {
+            voiceError.textContent = `Live Voice error: ${msg.error}`;
+            voiceError.classList.add("show");
+            setVoiceStatus("error", "Connection error.");
+            voiceToggleBtn.disabled = false;
+            if (!liveActive) stopLiveVoiceSession("Error — see message below.");
+          } else if (msg.type === "closed") {
+            voiceToggleBtn.disabled = false;
+            if (liveActive) stopLiveVoiceSession("Session ended.");
+          }
+        };
+
+        ws.onerror = () => {
+          voiceError.textContent = "WebSocket connection failed.";
+          voiceError.classList.add("show");
+          voiceToggleBtn.disabled = false;
+          stopLiveVoiceSession("Connection error.");
+        };
+
+        ws.onclose = () => {
+          voiceToggleBtn.disabled = false;
+          if (liveActive) stopLiveVoiceSession("Disconnected.");
+        };
+      } catch (err) {
+        voiceError.textContent = `Could not start voice session: ${err.message}`;
+        voiceError.classList.add("show");
+        voiceToggleBtn.disabled = false;
+        stopLiveVoiceSession("Idle — microphone or connection failed.");
+      }
+    }
+
+    function sendLiveTextMessage() {
+      const text = voiceTextInput.value.trim();
+      if (!text || !liveWs || liveWs.readyState !== WebSocket.OPEN || !liveActive) return;
+      voiceWsSendText(text);
+    }
+
+    function voiceWsSendText(text) {
+      liveWs.send(JSON.stringify({ text }));
+      appendVoiceTranscript("user", text, false);
+      voiceTextInput.value = "";
     }
 
     // =========================================================================
@@ -5218,6 +5903,8 @@ print(f"FACT({n})={fact}")`
         dimChoiceModal.classList.remove("open");
         deepExplainModal.classList.remove("open");
         snippetsModal.classList.remove("open");
+        webSearchModal.classList.remove("open");
+        voiceModal.classList.remove("open");
       }
     });
 
@@ -5234,9 +5921,13 @@ print(f"FACT({n})={fact}")`
       snippetSearchInput.value = "";
       attachedImageBase64 = "";
       attachedImageMime = "";
+      attachedImageName = "";
+      attachedAudioBase64 = "";
+      attachedAudioMime = "";
+      attachedAudioName = "";
       snippetImageInput.value = "";
-      snippetImagePreview.style.display = "none";
-      snippetImagePreview.innerHTML = "";
+      snippetAudioInput.value = "";
+      renderSnippetAttachments();
       snippetSearchMeta.textContent = "";
       snippetErrorBox.classList.remove("show");
       displayedSnippets = [...allSnippets];
@@ -5253,11 +5944,58 @@ print(f"FACT({n})={fact}")`
         const parts = resStr.split(",");
         attachedImageMime = file.type || "image/png";
         attachedImageBase64 = parts[1] || "";
-        snippetImagePreview.style.display = "block";
-        snippetImagePreview.innerHTML = `<span class="image-chip">Attached: ${escapeHtml(file.name)}</span>`;
+        attachedImageName = file.name;
+        renderSnippetAttachments();
       };
       reader.readAsDataURL(file);
     });
+    snippetAudioInput.addEventListener("change", () => {
+      const file = snippetAudioInput.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const resStr = String(reader.result || "");
+        const parts = resStr.split(",");
+        attachedAudioMime = file.type || "audio/mpeg";
+        attachedAudioBase64 = parts[1] || "";
+        attachedAudioName = file.name;
+        renderSnippetAttachments();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Google Search grounding modal events
+    webSearchBtn.addEventListener("click", () => {
+      webSearchModal.classList.add("open");
+      webSearchInput.focus();
+    });
+    closeWebSearchBtn.addEventListener("click", () => webSearchModal.classList.remove("open"));
+    webSearchModal.addEventListener("click", (e) => { if (e.target === webSearchModal) webSearchModal.classList.remove("open"); });
+    webSearchRunBtn.addEventListener("click", runWebSearchGrounding);
+    webSearchInput.addEventListener("keydown", (e) => { if (e.key === "Enter") runWebSearchGrounding(); });
+    document.querySelectorAll(".ground-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        webSearchInput.value = btn.dataset.q || "";
+        runWebSearchGrounding();
+      });
+    });
+
+    // Live Voice modal events
+    voiceBtn.addEventListener("click", () => voiceModal.classList.add("open"));
+    closeVoiceBtn.addEventListener("click", () => voiceModal.classList.remove("open"));
+    voiceModal.addEventListener("click", (e) => { if (e.target === voiceModal) voiceModal.classList.remove("open"); });
+    voiceToggleBtn.addEventListener("click", () => {
+      if (liveActive || liveWs) stopLiveVoiceSession();
+      else startLiveVoiceSession();
+    });
+    voiceClearBtn.addEventListener("click", () => {
+      liveUserMsgEl = null;
+      liveModelMsgEl = null;
+      voiceTranscript.innerHTML = `<div style="color:#64748b; font-size:12.5px;">Transcript cleared.</div>`;
+    });
+    voiceSendTextBtn.addEventListener("click", sendLiveTextMessage);
+    voiceTextInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendLiveTextMessage(); });
+    window.addEventListener("beforeunload", () => stopLiveVoiceSession());
 
     // Step scrubber controls (Play line by line one-by-one!)
     const scrollActiveTraceRow = () => {
